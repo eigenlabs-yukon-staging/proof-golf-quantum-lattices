@@ -1,5 +1,140 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "1.1": {
+      "deps": [
+        "7.5",
+        "5.2",
+        "5.1",
+        "notation",
+        "foundations"
+      ],
+      "proof": [
+        "Use 7.5 on the grid Gram matrix. Repeat 5.2 with R=144m² until m unit vectors are returned. Their distinct lines are orthogonal by integrality, so the integral columns give UᵀGU=I and det U=±1 by det G=1. Fresh runs give all m lines with probability ≥3/4 and expected trial count ≤4/3. Apply 5.1 with polynomial data growth and reused qubits."
+      ],
+      "statement": "Theorem 1.1 (Rotations of Z^{m}). There is a Las Vegas quantum algorithm that, given the\nGram matrix G ∈Z^{m×m}, of at most β bits, of a basis of a lattice isometric to Z^{m}, computes\na matrix U ∈GL_{m}(Z) such that U^{T}GU is the identity matrix. Its expected number of steps\nand its number of qubits are at most T (m, β).",
+      "title": "Theorem 1.1 (Rotations of ℤᵐ)"
+    },
+    "1.4": null,
+    "1.5": {
+      "deps": [
+        "7.5",
+        "7.3",
+        "5.1",
+        "width",
+        "foundations"
+      ],
+      "proof": [
+        "Use 7.5 on the Gram matrix once to obtain short advice at the stated expected cost. On each sampling input use 7.3, whose integer labels and law are the required ones. Its bound holds for each valid advice, hence conditionally on that advice and prior calls with fresh registers and randomness by A.9. Apply 5.1 to both costs including the polynomial advice length, and reuse registers."
+      ],
+      "statement": "Corollary 1.5 (Gaussian sampler). There are quantum algorithms A_{0} and A_{1} with the\nfollowing properties. Let b be a positive definite integral form on a lattice Λ of rank m ≥1\nwith basis (e_{i}), and let Σ, c and ε be as in Theorem 1.4(c); suppose that (Width) holds.\n(a) Given the Gram matrix of b, of at most β bits, A_{0} computes an advice string χ of\npoly(β) bits. The expected number of steps and the number of qubits are at most\nT (m, β).\n(b) Given the Gram matrix, Σ, c and ε, of at most β bits in total, and the output χ of\nA_{0}, the algorithm A_{1} returns, in at most T (m, β) steps and with at most T (m, β)\nqubits, an element y of Λ^{♯}, represented by the integers b(y, e_{i}), which have poly(β)\nbits. Conditionally on χ and on all previous executions of A_{1}, the distribution of y is\nwithin statistical distance ε of D_{Λ^♯,√Σ,c}.",
+      "title": "Corollary 1.5 (Gaussian sampler)"
+    },
+    "2.1": null,
+    "2.3": null,
+    "2.5": null,
+    "3.3": null,
+    "3.5": null,
+    "3.8": null,
+    "4.11": null,
+    "4.2": null,
+    "4.4": null,
+    "4.6": null,
+    "4.8": null,
+    "4.9": null,
+    "5.1": {
+      "deps": [
+        "params",
+        "notation",
+        "foundations"
+      ],
+      "proof": [
+        "Use λ≥3, r≤2^(λ−3), R≤2^(λ−2) and d=16λ². Then πd/4≥7+ln r, and the choice of κ gives 2^(κ−2)≥dR/2>R.",
+        "Minimality gives κ−2≤log(dR)≤3λ. The table gives w,μ≤2^(2λ), using μ≤2^(2λ−6)+λ+log λ+5, so log N≤7λ². Also ν+r+rν≤192r²λ²≤2^(2+4λ). Thus log(512N(ν+r+rν)e^(−d))≤11+4λ−16λ²<0, since e^16>2^23.",
+        "The table is monotone in r,R, so use r=m+1 and R=145m². Then λ=O(log(4m)), κ−2≤2log m+2log log(4m)+O(1), log w≤2log m+O(1) and log μ=O(log(4m)). Thus log N≤4log²m+4log m log log(4m)+O(log(4m)). Exponentiate and absorb (4m)^O(1)P(β) into β^C_T, since m≤β."
+      ],
+      "statement": "Lemma 5.1. The table gives 2^(κ−2)>R, πd/4≥7+ln r and (ν+r+rν)e^(−d)≤1/(512N). For r≤m+1, R≤145m² and β≥max(m,2), any fixed poly(β) times N is at most T(m,β) for sufficiently large C_T.",
+      "title": "Lemma 5.1 (Bounds for the parameters)"
+    },
+    "5.2": {
+      "deps": [
+        "3.4",
+        "4.7",
+        "4.1",
+        "3.1",
+        "5.1",
+        "foundations",
+        "params",
+        "2.4",
+        "J"
+      ],
+      "proof": [
+        "On J♯/2^κJ, 2X is nilpotent since X maps J♯ into J and preserves J, so 1+2X has a finite-series inverse. The dual basis detects its class, and composition is ∗ by xGy. Reduction respects ∗, with central binary layers since cross terms with Γᵢ gain a factor two.",
+        "If h−1∈4n and y∈J♯ is a shortest moved vector, write hy−y=4v: then ∥v∥≤∥y∥/2 forces hv=v, contradicting b(hy−y,v)=4b(v,v)>0. The inducing isometries are exactly K={h∈O(J):h−1∈2n}, since 2^κJ⊆2J. Binary residue zero gives h−1∈4n, so K maps faithfully to H and H∩Γ₁={0}.",
+        "For h=1+2X in K, h²−1=4(X+X²), so all elements square to one and commute. Simultaneous signs give rank ≤r. Their orthogonal projections (1−h)/2 lie in n, and each unit reflection belongs to K because b(J♯,u)⊆ℤ and u∈J.",
+        "Equal Gram dual bases B,B′ give a unique h∈O(J) with hB=B′. If g translates the reduced B label to B′ with the same Gram and T, then h induces g, since B is a dual basis. At g=0 rigidity gives h=1, so labels are injective and Θ normalized. Every overlap therefore requires g∈H, and H fixes Θ by permuting the bases and preserving their weights.",
+        "Table 5.1 gives κ≥6 and ∥χᵢ∥≤√R≤s_*. A.1 supplies a dual basis of Gram–Schmidt lengths ≤√R. With a²=d, s²=dR and e^(−πd)≤1/(24r), A.11 at tolerance 1/(32Nν) per draw prepares the square-root product law 𝒟 within 1/(32N)+5rνe^(−πd).",
+        "For bounded spanning tuples 𝒴, let E impose |b(yⱼ,χᵢ)|<2^(κ−1) for all i,j. On E compute F(Y) as follows. In a dual basis B₀ write Y=B₀M. Row HNF gives [T|V]=V[M|I]. Full row rank puts all pivots in M’s columns, giving the unique T by 3.2 and B=B₀V⁻¹ with Y=BT. The reduced B times T recovers Y modulo 2^κJ. Its centered pairings with χᵢ are exact on E, since b(J,χᵢ)⊆ℤ. Use the inverse full-rank pairing map to erase Y and uncompute temporary work. Off E write an invalid label and keep Y.",
+        "The ideal F(Y) amplitude is √(𝒟(Y)/𝒟(𝒴)), so each transformed input overlaps Θ with clean work by at least 𝒟(E)/√𝒟(𝒴)≥𝒟(E). Put A=(ν+r+rν)e^(−d); the bounds below give 𝒟(E)≥1−A.",
+        "By A.2(b) and A.3 at x=d, each norm exceeds s_* with probability ≤e^(−d), since (s²/π)(r+2d)≤s_*². For the pairings apply A.2(b) to χᵢ⊗χᵢ, of trace and norm ≤R. The threshold is at most s√R(1+√(2d))/√(2π)<dR≤2^(κ−1), so each pairing fails with probability ≤e^(−d).",
+        "A.6(a) at s/2≥√R gives ρ_(2/s)(J)≤(1+2.01e^(−πd/4))^r≤3/2, so A.6(b) bounds any proper-span mass by 3/4. In each of r blocks of 4d, failure to increase a proper span has conditional probability ≤(3/4)^(4d)≤e^(−d). All r rank increases suffice. Union with ν norms and rν pairings gives 1−𝒟(E)≤A.",
+        "Bounded labels, tests and reversible cleanup use polynomial bit lengths and costs by A.9 and A.11.",
+        "Use class leaves at level k. For a child Φ hiding K=HΓᵢ₊₁ with i≥1, the translates by L_z=2^iz are orthonormal, since K∩Γᵢ=Γᵢ₊₁ by H∩Γ₁={0}. On the Γᵢ₊₁-fixed space, K fixes this orbit and L_v shifts z by v. For g∉HΓᵢ, the orbit span is orthogonal to its g-translate since all L_z⁻¹∗g∗L_z′ lie outside K.",
+        "At node Uᵢ, use 4.7 on F(z)=L_z in each of w=r²+1 independent children. Each measured η selects its binary character vector on the orbit. Take a nonzero dependence of the η labels by elimination and apply any g only to the selected children. Their characters multiply to one on HΓᵢ and at least one overlap vanishes outside. Thus each conditional branch hides HΓᵢ.",
+        "For ℓ=w^(k−i) leaves there are ≤2ℓ nodes. Action visits each once. During preparation each node is visited under at most k ancestor converters, giving ℓ poly(β) cost by A.9 and the table.",
+        "If the Gram coefficients in 4.7 are 1_{v+v′∈S}, the control register is a uniform mixture of uniform coset states of S. Hadamards give uniform outcomes on S⊥. Take μ draws per batch. If dim S⊥≤r² they miss spanning with probability ≤2^(r²−μ) by the hyperplane union bound.",
+        "With U₁ and F(z)=z, overlaps test sums in H mod 2. Take the sample annihilator basis padded to r. For i=2,…,k let L_z=2^(i−1)z. A correct g≡h∗L_{z_g} mod Γᵢ has unique layer coordinate. On Uᵢ use F(a,z)=gᵃ∗L_z. Overlaps test az_g+z, giving (b·z_g,b) for uniform b. Solve for z_g and multiply by its lift, or set g=0 if ambiguous. On success these preserve basis residues and generate H at k by binary injectivity.",
+        "Ideal failure is ≤κ(r+1)2^(r²−μ)≤1/16. There are L≤μw^(k−1)(1+r/(w−1))≤N leaves. By 5.1, NA≤1/512. Raw errors sum to ≤1/32+5NA≤1/16 since π>1. Cleaned ideal leaf overlap ≥(1−A)^L≥1−LA gives norm error ≤√(2NA)≤1/16. Defer measurements by A.9. A.10(c) bounds the final probability change by 1/8, giving success ≥13/16.",
+        "Write C=Gram(χ). For each class x represented by X∈n, form D from centered residues of −b(Xχⱼ,χᵢ) modulo 2^(κ−1), independent of the representative by b(J,J♯)⊆ℤ. When x=−q is true, D=Cq in advice coordinates by |b(qχⱼ,χᵢ)|≤R<2^(κ−2).",
+        "Split J_Q successively by ker D and ker(D−C), dropping zeros. The children meet trivially since C is invertible. For each final line clear denominators of a primal-coordinate generator and divide the integer gcd. Keep it if its norm is one. Distinct unit lines are orthogonal by integrality and strict Cauchy–Schwarz.",
+        "On generator success these are joint eigenspaces of commuting projections. A unit reflection is a product of the recovered reflections, hence acts by one sign on each joint space. Its one-dimensional minus space is therefore a joint space and is reported, since unit vectors are primitive by integrality.",
+        "At most r branches survive each split by dimension. Stacked equations and primitive coordinates have polynomial bit lengths. The tree visits and Fourier arithmetic give padded uniform size N poly(β) by A.9."
+      ],
+      "statement": "For integers β≥r≥1 and rational R≥2 of at most β bits, a uniform circuit of size N(r,R) poly(β) takes an integral rank-r Gram matrix and a full-rank set (χᵢ) in J♯ with ∥χᵢ∥²≤R, of at most β bits total. It returns unit vectors on distinct lines, representing every unit line with probability ≥3/4.",
+      "title": "Unit representatives"
+    },
+    "5.3": null,
+    "6.1": null,
+    "6.3": null,
+    "7.1": null,
+    "7.2": null,
+    "7.3": {
+      "deps": [
+        "5.2",
+        "foundations",
+        "width"
+      ],
+      "proof": [
+        "Put S(u,v)=b(u,Σv) and c_S=Σ⁻¹c. The S-dual is Σ⁻¹Λ♯, with S(Σ⁻¹y,eᵢ)=b(y,eᵢ), and S(Σ⁻¹(y−c),Σ⁻¹(y−c))=b(y−c,Σ⁻¹(y−c)). Thus the width-one S-Gaussian centered at c_S has exactly the desired weights and output labels.",
+        "Use B.1 in S at c_S. Its cosets in L=(1/M)Λ have fractional-coordinate representatives t of common bit bound B≥β, polynomial in β with the Gram and advice. Compile the decoder once at B, using b-norms.",
+        "Two answers would differ by a lattice vector of norm <1, so agree. Put q=48m²; round the coefficients of qt in the dual advice basis to get qt′∈Λ♯ with ∥t−t′∥≤Σᵢ∥χᵢ∥/(2q)≤1/8.",
+        "By Smith form for the single congruence qb(t′,·)=0 mod q, compute its kernel Λ′ in Λ and coset lifts vⱼ (at most q multiples of a cyclic generator). For x=t′+vⱼ∈Λ′♯ choose θ∈[1/2,3/2) congruent to −b(x,x) mod ℤ. Adjoin orthogonal e₀ of squared norm θ. Then J=Λ′⊕ℤ(x+e₀) is integral.",
+        "Use d₀=e₀/θ and dᵢ=χᵢ+(round(b(χᵢ,x))−b(χᵢ,x))d₀. They pair integrally with Λ′ and x+e₀, and independence follows by orthogonal projection. Their squared norms are ≤2 and ≤144m²+1/2 respectively.",
+        "Run 5.2 on each J at R=145m², independently B+2 times. For each sign of each unit generator with e₀ coordinate 1, subtract e₀ and add t−t′ to obtain a point of t+Λ; return it only if its norm is <1/2. Otherwise return none. For a true answer z, the appropriate coset has z⁺=z+t′−t∈x+Λ′, ∥z⁺∥<5/8, and b(z⁺,z⁺)≡b(x,x) mod ℤ. Then 1−b(z⁺,z⁺)∈(39/64,1] equals θ, so z⁺+e₀ is unit and all trials miss its axis with probability ≤4^(−B−2)≤ε²/16 since ε≥2^(−β).",
+        "All exact data have polynomial bit lengths by A.9 and the bounded Smith lifts. Pad to q cosets and a common polynomial bound in B for their inputs, giving fixed reversible arithmetic and circuit calls.",
+        "Apply A.5 with base b, form S, λ₀=1 and x=2 ln(8/ε), by integrality and Width. The mass of b-norm ≥1/2 is ≤e^(−x) and ρ_S(Λ∖{0})≤2e^(−x). Including decoder misses gives δ_C≤5ε²/64, δ_Λ≤ε²/32. These meet both B.2 caps and 2δ_C+3δ_Λ≤ε²/4, so the total error is ≤ε.",
+        "B.1 uses the deferred-measurement decoder and its inverse. Transformed data, log M and output labels have polynomial bit length. Its compilation, padded decoding and exact arithmetic give size, construction and qubit costs N(m+1,145m²) poly(β)."
+      ],
+      "statement": "Given an integral rank-m Gram matrix b, a full-rank set χ in Λ♯ of b-norm at most 12m, and rational Σ,c,ε satisfying the protected Width hypotheses, one can sample D_{Λ♯,√Σ,c} within statistical distance ε. Output is by the integer labels b(y,eᵢ), of polynomial bit length. Construction, execution and qubit costs are N(m+1,145m²) poly(β), where β bounds the total input length.",
+      "title": "Proposition 7.3 (Gaussian sampling from short advice)"
+    },
+    "7.4": null,
+    "7.5": {
+      "deps": [
+        "7.3",
+        "foundations",
+        "metric"
+      ],
+      "proof": [
+        "Start from the dual basis X, let M=max_{y∈X} b(y,y), and let L be the initial bit length of M. While M>144m² put a=⌈M/(144m²)⌉ and b′=ab. Then X/a is valid b′-dual advice of norm ≤12m.",
+        "Sample by 7.3 for b′, with Σ=s²I, s²=18m, center zero and error 1/8. Width follows from (1+√17)²<9π and 4 ln64<17. With λ₀=1 by integrality, A.5 at S=(s²/4)b′ and x=3 gives nonzero primal mass ≤2e^(−3) at width 2/s, so A.6(b) bounds any proper-span mass by ½+e^(−3). By A.2(b) and A.3 at x=3, norm squared exceeds 48m² with probability ≤e^(−3), since s²(m+6)/π<48m².",
+        "Accept draws of squared norm ≤48m² outside the current span until rank m. The conditional success probability is at least 1−½−2e^(−3)−1/8>1/4, so each increment occurs almost surely within four draws in expectation.",
+        "Replace X by a times the selected vectors. Its new M is ≤48m²a≤M/3+48m²≤2M/3. Since (2/3)²<1/2 there are at most 2L stages. Thus at most 8mL draws are expected, and the returned X has the required norm. Exact inversion and |b(y,eᵢ)|≤√(M_initial)∥eᵢ∥ bound the bit lengths, and b′(y/a,eᵢ)=b(y,eᵢ). The scales have polynomial length, so 7.3 and register reuse give the costs."
+      ],
+      "statement": "Proposition 7.5. From an integral rank-m Gram matrix (m≥1) of at most β bits, a Las Vegas quantum algorithm returns a full-rank tuple in Λ♯ of b-norm ≤12m with poly(β)-bit coordinates. Its expected steps and peak qubits are N(m+1,145m²) poly(β).",
+      "title": "Proposition 7.5 (Short dual vectors)"
+    },
+    "runtime": null
+  },
+  "depth": 1
 }
