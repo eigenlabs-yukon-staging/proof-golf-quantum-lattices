@@ -1,5 +1,47 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "2.3": {
+      "deps": [
+        "2.1",
+        "2.2",
+        "J"
+      ],
+      "proof": [
+        "(a) Apply 2.1 to J♯, using 4nJ♯ ⊆ 4J♯. (b) The reflection 1 − 2p for p ∈ B(J) preserves J♯ by integrality and involutivity, hence preserves its dual J. Conversely, if h = 1 + 2X with X ∈ n, then h² − 1 = 4(X + X²) ∈ 4n. By (a), h² = 1, so h is self-adjoint and p = (1 − h)/2 is an orthogonal projection in n.",
+        "(c) The congruence kernel in (b) is a group in which every element squares to 1, so its reflections commute, as do their projections. Simultaneous orthogonal diagonalization identifies B(J) with a finite family of subsets of the r coordinate positions via the diagonal entries 0 and 1. Intersection, difference and union have the displayed projection formulas and remain in n. The union of this family is its top; the family is a Boolean algebra on that top. Its atoms are disjoint nonempty subsets, so there are at most r and every member is their union, corresponding to an orthogonal sum of projections. The product formula follows by multiplying the reflections.",
+        "(d) For P = pJ♯ and Q = (1 − p)J♯, orthogonality gives J♯ = P ⊥ Q and J = P♯ ⊥ Q♯, with duals taken in their spans. Since P ⊆ J ⊆ J♯, intersection with the span of P gives P ⊆ P♯ ⊆ P. Conversely a unimodular summand P of J splits off unchanged in J♯, so its orthogonal projection is the inverse correspondence. Projection order corresponds to inclusion. Nested unimodular summands split orthogonally by the projection onto the smaller one, so atoms correspond to indecomposable summands. For unit u ∈ J, b(J♯,u) = ℤ because the values are integers and include b(u,u)=1. Thus b(·,u)u projects onto the line and has image ℤu on J♯, giving a rank-one atom."
+      ],
+      "statement": "Proposition 2.3 (Isometries that act trivially on J^{♯}/2J).\n(a) If h ∈O(J) and h −1 ∈4n, then h = 1.\n(b) The map p ↦1 −2p is a bijection of B(J) onto {h ∈O(J) : h −1 ∈2n}.\n(c) The elements of B(J) commute with each other, and for p, p^{′} ∈B(J) the maps pp^{′},\np −pp^{′} and p + p^{′} −pp^{′} lie in B(J). With the order ≤, B(J) is a finite Boolean\nalgebra with least element 0. The product of 1 −2p and 1 −2p^{′} is 1 −2q, where\nq = p + p^{′} −2pp^{′} is the symmetric difference of p and p^{′}. There are at most r atoms,\nand every p ∈B(J) is the sum of the atoms p^{′} ≤p.\n(d) The map p ↦pJ^{♯}is a bijection of B(J) onto the set of unimodular orthogonal\nsummands of J; the atoms correspond to the indecomposable unimodular summands.\nIf u ∈J has norm one, then p = b(·, u) u is an atom, and pJ^{♯}= Zu.",
+      "title": "Proposition 2.3 (Isometries that act trivially on J♯/2J)"
+    },
+    "2.5": {
+      "deps": [
+        "2.3",
+        "2.4"
+      ],
+      "proof": [
+        "The chosen source and target bases identify n with integer matrices, and the intervening basis change eₖ = Σₗ Gₗₖ e*ₗ gives the composition matrix xGy. Applying the rank-one projection to e*ⱼ gives uⱼu.",
+        "Since XJ♯ ⊆ J ⊆ J♯, the map 1 + 2X preserves 2^κ J and is invertible on the quotient by the finite geometric series in −2X, since (−2X)^κ vanishes there. Two maps induce the same action precisely when their matrices agree modulo 2^(κ−1), since the e*ⱼ generate J♯. Composition gives x ∗ y, so these actions identify Γ with a group with identity 0.",
+        "For z in Γᵢ the corrections to x + z in the two product orders are divisible by 2^(i+1). The cosets equal x + Γᵢ because multiplication of z by I + 2xG on the left or I + 2Gx on the right is invertible modulo 2^(κ−1). Thus Γᵢ is normal and the next layer is central with the asserted additive law.",
+        "An isometry inducing x lies in 1 + 2n, hence is 1 − 2p by 2.3(b), and conversely every such reflection induces a member of H. If its residue lies in Γ₁ then it belongs to 1 + 4n and is trivial by 2.3(a). This proves injectivity even after reduction modulo 2. By 2.3(c) the commuting atom reflections generate this elementary abelian group with at most r generators.",
+        "For unimodular J we have J♯ = J, so these actions are precisely the principal congruence subgroups of levels 2 and 2^(i+1) for Γ and Γᵢ. Elements use r²(κ−1) bits, and the product and geometric-series inverse take polynomial time in κ and the bit length of G. Binary matrices represent the stated layer elements."
+      ],
+      "statement": "Lemma 2.5 (Properties of Γ).\n(a) The map x ↦X is an isomorphism of groups Z^{r×r} →n. If x and y are the matrices\nof X and Y , then xGy is the matrix of XY = X ◦Y . For a vector u = ∑\n_{i} u_{i}e_{i} of\nnorm one, the projection b(·, u) u has the matrix (u_{i}u_{j})_{i,j}.\n(b) Γ is a group with neutral element 0. It acts faithfully on J^{♯}/2^{κ}J; the class of x acts\nas 1 + 2X.\n(c) The Γ_{i} are normal subgroups, and x ∗Γ_{i} = x + Γ_{i} = Γ_{i} ∗x for all x ∈Γ. For\ni ≤κ−2 the map z ↦2^{i}z induces an isomorphism of F^{r×r}\n2\nonto Γ_{i}/Γ_{i+1}, and Γ_{i}/Γ_{i+1}\nis contained in the center of Γ/Γ_{i+1}.\n(d) H is the subgroup of those elements of Γ whose action on J^{♯}/2^{κ}J is induced by\nan isometry of J. It is an elementary abelian 2-group, isomorphic to the group of\nisometries of J that act trivially on J^{♯}/2J; it is generated by at most r elements; and\nH ∩Γ_{1} = {0}.",
+      "title": "Lemma 2.5 (Properties of Γ)"
+    },
+    "4.9": {
+      "deps": [
+        "2.5",
+        "4.1"
+      ],
+      "proof": [
+        "(a) In Γ/Γ₁ the difference is z + z′ by 2.5(c), and the image S of H has dimension at most r by 2.5(d).",
+        "(b) Modulo Γᵢ, the central layer C = Γᵢ₋₁/Γᵢ intersects the image H̄ trivially by H ∩ Γ₁ = {0}. Thus HΓᵢ₋₁ maps onto H̄ × C, and K is the kernel of the layer coordinate on HΓᵢ₋₁. In the binary coordinates of 2.5(c), let z_g be the coordinate of g. Then g ∗ 2^(i−1)z has coordinate z_g + z, vanishing exactly for z = z_g. The coordinate of F(a,z) is a z_g + z. Two images differ by an element of K precisely when these coordinates agree, or equivalently when the input sum lies in the kernel {0,(1,z_g)} of this surjective linear map to the r²-dimensional layer."
+      ],
+      "statement": "Lemma 4.9 (Lifting).\n(a) Let S be the space of residues modulo 2 of elements of H, and F(z) = z for z ∈F^{r×r}\n2\n.\nThen F(z)^{−1} ∗F(z^{′}) ∈HΓ_{1} if and only if z + z^{′} ∈S; the dimension of S is at most\nr, and its codimension at most r^{2}.\n(b) Let 2 ≤i ≤k and g ∈HΓ_{i−1}. There is exactly one z_{g} ∈F^{r×r}\n2\nwith g ∗2^{i−1}z_{g} ∈HΓ_{i}.\nLet F(a, z) = g^{a} ∗2^{i−1}z on F_{2} × F^{r×r}\n2\n, where g^{0} = 0 is the neutral element and\ng^{1} = g; let K = HΓ_{i}, and let S = {0, (1, z_{g})}, a subspace of codimension r^{2}. Then\nF(v)^{−1} ∗F(v^{′}) ∈K if and only if v + v^{′} ∈S.",
+      "title": "Lemma 4.9 (Lifting)"
+    }
+  },
+  "depth": 1
 }

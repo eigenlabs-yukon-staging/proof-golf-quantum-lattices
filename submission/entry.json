@@ -1,4 +1,39 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "fields": {
+        "proof": [
+          "(a) Apply 2.1 to J♯, using 4nJ♯ ⊆ 4J♯. (b) The reflection 1 − 2p for p ∈ B(J) preserves J♯ by integrality and involutivity, hence preserves its dual J. Conversely, if h = 1 + 2X with X ∈ n, then h² − 1 = 4(X + X²) ∈ 4n. By (a), h² = 1, so h is self-adjoint and p = (1 − h)/2 is an orthogonal projection in n.",
+          "(c) The congruence kernel in (b) is a group in which every element squares to 1, so its reflections commute, as do their projections. Simultaneous orthogonal diagonalization identifies B(J) with a finite family of subsets of the r coordinate positions via the diagonal entries 0 and 1. Intersection, difference and union have the displayed projection formulas and remain in n. The union of this family is its top; the family is a Boolean algebra on that top. Its atoms are disjoint nonempty subsets, so there are at most r and every member is their union, corresponding to an orthogonal sum of projections. The product formula follows by multiplying the reflections.",
+          "(d) For P = pJ♯ and Q = (1 − p)J♯, orthogonality gives J♯ = P ⊥ Q and J = P♯ ⊥ Q♯, with duals taken in their spans. Since P ⊆ J ⊆ J♯, intersection with the span of P gives P ⊆ P♯ ⊆ P. Conversely a unimodular summand P of J splits off unchanged in J♯, so its orthogonal projection is the inverse correspondence. Projection order corresponds to inclusion. Nested unimodular summands split orthogonally by the projection onto the smaller one, so atoms correspond to indecomposable summands. For unit u ∈ J, b(J♯,u) = ℤ because the values are integers and include b(u,u)=1. Thus b(·,u)u projects onto the line and has image ℤu on J♯, giving a rank-one atom."
+        ]
+      },
+      "id": "2.3",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "proof": [
+          "The chosen source and target bases identify n with integer matrices, and the intervening basis change eₖ = Σₗ Gₗₖ e*ₗ gives the composition matrix xGy. Applying the rank-one projection to e*ⱼ gives uⱼu.",
+          "Since XJ♯ ⊆ J ⊆ J♯, the map 1 + 2X preserves 2^κ J and is invertible on the quotient by the finite geometric series in −2X, since (−2X)^κ vanishes there. Two maps induce the same action precisely when their matrices agree modulo 2^(κ−1), since the e*ⱼ generate J♯. Composition gives x ∗ y, so these actions identify Γ with a group with identity 0.",
+          "For z in Γᵢ the corrections to x + z in the two product orders are divisible by 2^(i+1). The cosets equal x + Γᵢ because multiplication of z by I + 2xG on the left or I + 2Gx on the right is invertible modulo 2^(κ−1). Thus Γᵢ is normal and the next layer is central with the asserted additive law.",
+          "An isometry inducing x lies in 1 + 2n, hence is 1 − 2p by 2.3(b), and conversely every such reflection induces a member of H. If its residue lies in Γ₁ then it belongs to 1 + 4n and is trivial by 2.3(a). This proves injectivity even after reduction modulo 2. By 2.3(c) the commuting atom reflections generate this elementary abelian group with at most r generators.",
+          "For unimodular J we have J♯ = J, so these actions are precisely the principal congruence subgroups of levels 2 and 2^(i+1) for Γ and Γᵢ. Elements use r²(κ−1) bits, and the product and geometric-series inverse take polynomial time in κ and the bit length of G. Binary matrices represent the stated layer elements."
+        ]
+      },
+      "id": "2.5",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "proof": [
+          "(a) In Γ/Γ₁ the difference is z + z′ by 2.5(c), and the image S of H has dimension at most r by 2.5(d).",
+          "(b) Modulo Γᵢ, the central layer C = Γᵢ₋₁/Γᵢ intersects the image H̄ trivially by H ∩ Γ₁ = {0}. Thus HΓᵢ₋₁ maps onto H̄ × C, and K is the kernel of the layer coordinate on HΓᵢ₋₁. In the binary coordinates of 2.5(c), let z_g be the coordinate of g. Then g ∗ 2^(i−1)z has coordinate z_g + z, vanishing exactly for z = z_g. The coordinate of F(a,z) is a z_g + z. Two images differ by an element of K precisely when these coordinates agree, or equivalently when the input sum lies in the kernel {0,(1,z_g)} of this surjective linear map to the r²-dimensional layer."
+        ]
+      },
+      "id": "4.9",
+      "op": "replace"
+    }
+  ],
+  "title": "Congruence layers and lifting through a direct product"
 }
