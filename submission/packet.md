@@ -105,4 +105,4 @@ width | Input hypotheses of Theorem 1.4(c) and (Width) | uses lattices, notation
 
 ## Mandatory obligation IDs
 
-baseline:source
+baseline-source

@@ -20,7 +20,7 @@ def main():
     files['entry.json'] = dump(entry)
     metrics = json.loads(files['metrics.json'])
     assert metrics['passed'] and metrics['cut_lines'] >= 12
-    assert {'proof:6.3', 'use:7.3', 'target:1.1', 'target:1.5'} <= set(metrics['obligation_ids'])
+    assert {'proof-6_3', 'use-7_3', 'target-1_1', 'target-1_5'} <= set(metrics['obligation_ids'])
     script = json.loads((ROOT/'simulation.json').read_text())
     script['initial_results'] = [metrics]
     reviews = script['initial_reviews']

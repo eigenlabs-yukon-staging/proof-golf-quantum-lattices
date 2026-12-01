@@ -12,6 +12,10 @@
     {
       "id": "local:lattice-closure-v1",
       "instructions_path": "judges/closure.md"
+    },
+    {
+      "id": "local:lattice-region-v1",
+      "instructions_path": "judges/region.md"
     }
   ],
   "profiles": []

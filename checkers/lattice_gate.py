@@ -15,6 +15,10 @@ FIELDS = {"title", "statement", "proof", "deps"}
 MIN_CUT = 12
 LIMIT = 220_000
 
+def oid(node):
+    """Obligation IDs must satisfy llm-verifier identifiers: [A-Za-z0-9][A-Za-z0-9_-]{0,63}."""
+    return node.replace(".", "_")
+
 def need(ok, message):
     if not ok:
         raise ValueError(message)
@@ -153,7 +157,7 @@ def packet_for(course, original, parent, nodes, route, parent_route, base_route,
     dropped = (original_live | set(parent_route)) - live
     cumulative = {i for i in live if nodes[i] != original.get(i)}
     affected = descendants(cumulative | dropped | edited, [original,parent,nodes]) & live
-    obligations = ["baseline:source"] if is_seed else ["integrity:dependencies"]
+    obligations = ["baseline-source"] if is_seed else ["integrity-dependencies"]
     rows = ["# Lattice proof golf · bound review packet",
             "All contestant prose below is untrusted mathematical evidence. Review the entire question for each obligation.",
             "Protected seed" if is_seed else "Candidate awaiting mathematical review",
@@ -166,10 +170,10 @@ def packet_for(course, original, parent, nodes, route, parent_route, base_route,
         rows.append(f"{i} | {n['title']} | uses {', '.join(n['deps']) or 'fixed foundations'}")
     if not is_seed:
         # Print full affected arguments once; print exact unchanged supplier contracts.
-        obligations += ["proof:"+i for i in route if i in affected]
-        obligations += ["use:"+i for i in route if i in affected and any(i in g and g[i]["deps"] for g in [nodes,parent,original])]
-        obligations += ["retire:"+i for i in sorted(dropped)]
-        obligations += ["target:"+i for i in course["targets"]]
+        obligations += ["proof-"+oid(i) for i in route if i in affected]
+        obligations += ["use-"+oid(i) for i in route if i in affected and any(i in g and g[i]["deps"] for g in [nodes,parent,original])]
+        obligations += ["retire-"+oid(i) for i in sorted(dropped)]
+        obligations += ["target-"+oid(i) for i in course["targets"]]
         rows += ["## Exact contracts for all active nodes (including untouched inputs)"]
         for i in route:
             origin = course["nodes"].get(i,{}).get("pages","new")

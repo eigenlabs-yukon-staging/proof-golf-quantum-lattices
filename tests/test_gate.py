@@ -34,16 +34,16 @@ class CourseTests(unittest.TestCase):
         self.assertTrue(result["passed"],result["errors"])
         self.assertGreaterEqual(result["cut_lines"],12)
         for t in self.course["targets"]:
-            self.assertIn("target:"+t,result["obligation_ids"])
-            self.assertIn("proof:"+t,result["obligation_ids"])
+            self.assertIn("target-"+t.replace(".","_"),result["obligation_ids"])
+            self.assertIn("proof-"+t.replace(".","_"),result["obligation_ids"])
         self.assertIn("Original",self.course["source"]["authority"])
         self.assertEqual(result["packet_bytes"],len(details["packet"].encode()))
     def test_boundary_counterexample_is_math_not_a_format_error(self):
         false={"op":"replace","id":"6.3","fields":{"proof":["Every target at distance at most one half in an integral lattice has a unique closest lattice point. Return it."]}}
         result,data=child([false])
         self.assertTrue(result["passed"],result["errors"])
-        self.assertIn("proof:6.3",result["obligation_ids"])
-        self.assertIn("use:7.3",result["obligation_ids"])
+        self.assertIn("proof-6_3",result["obligation_ids"])
+        self.assertIn("use-7_3",result["obligation_ids"])
         self.assertIn("at most one half",data["packet"])
     def test_reject_cycle_missing_edge_deleted_target(self):
         for changes in [[{"op":"replace","id":"6.3","fields":{"deps":["7.3"]}}],
@@ -68,7 +68,7 @@ class CourseTests(unittest.TestCase):
         changes[0]["fields"]["deps"]=[i for i in nodes["7.5"]["deps"] if i!=cut]
         result,data=child(changes)
         self.assertTrue(result["passed"],result["errors"])
-        self.assertIn("use:7.5",result["obligation_ids"])
+        self.assertIn("use-7_5",result["obligation_ids"])
         self.assertIn("parent dependencies:",data["packet"])
     def test_invalid_encoding_fails_closed(self):
         for inp in [{"entry":["*"]},{"entry":["x"*4001]},{"entry":["x"]*5}]:

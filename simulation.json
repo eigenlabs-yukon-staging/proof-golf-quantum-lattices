@@ -7,7 +7,7 @@
       "errors": [],
       "lines": 632,
       "obligation_ids": [
-        "baseline:source"
+        "baseline-source"
       ],
       "packet_bytes": 4334,
       "packet_sha256": "076dabf204b5803acb5054aa3bc73691515f9098e911030d9cbe0323115935fb",
