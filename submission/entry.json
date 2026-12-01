@@ -1,4 +1,161 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "fields": {
+        "deps": [
+          "1.5",
+          "5.2",
+          "foundations"
+        ],
+        "proof": [
+          "Use the short advice constructed in 1.5. Repeat 5.2 at R=144m² until m unit axes appear. Their primitive generators give integral U with UᵀGU=I, hence det U=±1 since det G=1. Certified outputs and fresh success probability ≥3/4 give almost-sure termination and ≤4/3 expected trials. Apply the N bound of 5.2, reusing qubits."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    },
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "5.2",
+          "width",
+          "foundations"
+        ],
+        "proof": [
+          "Call m independent χᵢ∈Λ♯ of norm ≤12m short advice. Given it, decode t+Λ as follows. Round the coefficients of qt in χ, q=48m², obtaining qt′∈Λ♯ and ∥t−t′∥≤m·12m/(2q)=1/8. Smith form gives K=ker(b(t′,·) mod ℤ)⊆Λ, of index ≤q, and coset representatives x∈t′+Λ⊆K♯. For each x take θ∈[1/2,3/2) congruent to −b(x,x); adjoin e⊥Λ with ∥e∥²=θ. Then J=K+ℤ(x+e) is integral. Its dual contains the independent tuple e/θ, χᵢ+(round(b(χᵢ,x))−b(χᵢ,x))e/θ, by their integral pairings and projection onto Λ. Its squared norms are ≤2,144m²+1/2. Run 5.2 at R=145m² k times. For each sign of each unit generator with e-coordinate one, subtract e and add t−t′; return only if its norm is <1/2. A valid z has z⁺=z+t′−t of norm <5/8 in one coset x+K; its squared norm is congruent to b(x,x), so θ=1−∥z⁺∥²∈(39/64,1] and z⁺+e is unit. Failure is ≤4^(−k); uniqueness follows from λ₁(Λ)≥1. Smith representatives are bounded multiples of a cyclic lift. Pad to q cosets at a common poly(β) bit bound; A.9 gives one uniform decoder for superposed inputs, including those of B.1.",
+          "For sampling set S=b(·,Σ·), c_S=Σ⁻¹c. The S-dual is Σ⁻¹Λ♯; its pairings are b(y,eᵢ) and its squared centered norms are b(y−c,Σ⁻¹(y−c)). Use B.1 in S with this decoder at k=⌈log₂(4/ε)⌉. A.5 with λ₀=1,x=2ln(8/ε) applies by Width, giving δ_C≤ε²/16+ε²/64 and δ_Λ≤ε²/32. Both B.2 hypotheses hold and its error is ≤√(ε²/4)+ε/2=ε. B.1 supplies deferred measurements, inversion, polynomial log M and output labels. Thus each sampling call costs N(m+1,145m²) poly(β).",
+          "Use inverse-Gram labels and let L≥0 be least with max squared norm M≤144m²16^L. At j=L,…,1 these labels are short for b′=16^jb. Sample at s²=6m, center zero and ε=1/16; Width holds since (1+√(4ln128))²<12π. At x=2, (√m+2)²≤9m<3πm gives A.5 for S=(s²/4)b′ and the A.2 norm threshold <9m². Thus A.6(b) gives proper-span mass ≤1/2+e^(−2), and the norm tail is ≤e^(−2). Retain independent draws below 9m²; conditional increment probability is ≥1/2−2e^(−2)−1/16>1/8. Their original squared norms are ≤9m²16^j=144m²16^(j−1). Each stage takes ≤8m expected draws; inversion bounds L polynomially and |zᵢ|≤12m·4^L∥eᵢ∥.",
+          "A₀ takes the Gram matrix alone and returns the final X as advice. A₁ is the sampler, whose pointwise bound holds for every valid advice, hence conditionally on it and previous calls by A.9. Apply the N bound of 5.2 to all N-times-polynomial costs, including advice length; reuse qubits across retries. Advice cost is expected, sampling cost worst-case, and peak qubits satisfy T."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "J",
+          "2.4",
+          "3.1",
+          "3.4",
+          "4.1",
+          "4.7",
+          "params",
+          "foundations",
+          "notation"
+        ],
+        "proof": [
+          "For h−1∈4n write hy−y=4v for a shortest moved dual vector y. Then 0<∥v∥≤∥y∥/2 implies hv=v, contrary to b(hy−y,v)=4∥v∥². Thus K={h∈O(J):h−1∈2n} is an involution group since (1+2X)²≡1 mod 4n. Its commuting signs give rank≤r; it contains unit reflections since b(J♯,u)⊆ℤ.",
+          "On J♯/2^κJ, 1+2X has a geometric inverse since X preserves J. Its action kernel is x≡0 mod 2^(κ−1), and composition is ∗ by xGy. Cross terms with 2^iz vanish mod 2^(i+1), giving central binary layers. The image of K is H and rigidity gives H∩Γ₁={0}.",
+          "Write spanning Y=EM in a dual basis E. Compute row HNF T of M and solve UT=M on a nonsingular minor of T, giving dual basis B=EU since U is unimodular. The label is (B mod 2^κJ,Gram(B),T). A translated label match defines an isometry h via hB=B′ and forces its induced action to be g. Rigidity makes the labels injective at g=0. Thus Θ is normalized; H permutes its weights and other translates are orthogonal.",
+          "Use Table 5.1 with d=Dλ² for a sufficiently large fixed integer D in place of 16. Its κ increases by O(log D), so its new N, denoted N′, is N(r,R) poly(β). Also 2^(κ−2)≥dR/2>R. Since log w=O(λ) and κ,log(μνr)=O(λ+log D) with absolute constants, log(512N′·3rν)=O(λ²+λ log D)<d log e for large D.",
+          "ν≥r and s_*≥√R make the class state defined, while κ≥2, e^(−πd)≤1/(24r) and s/2≥√R. A.1 supplies a dual basis with Gram–Schmidt lengths≤√R; A.11 with a²=d prepares ν independent width-s Gaussians within 1/(32N′)+5rνe^(−πd), taking tolerance 1/(32N′ν) each. Let E₀ be tuples spanning J_Q, bounded by s_*, and having |b(yⱼ,χᵢ)|<2^(κ−1). A.2 at x=d bounds each norm and pairing failure by e^(−d): (s²/π)(r+2d)≤s_*² and s√R(1+√(2d))/√(2π)<dR≤2^(κ−1). A.6 gives proper-span probability≤½(1+2.01e^(−πd/4))^r≤3/4 for large D. Each block of 4d draws either increases a proper span or fails with probability≤e^(−d); r blocks suffice. Thus D(E₀)≥1−A, A=(ν+r+rν)e^(−d).",
+          "Reject if any raw tuple fails E₀. Otherwise compute its label. The reduced basis times T gives Y modulo 2^κJ. Its centered pairings against χ are exact on E₀ by b(J,χᵢ)⊆ℤ. Invert the pairing map to erase Y, and uncompute work.",
+          "At k=κ−1 use class leaves. For Φ hiding K=HΓᵢ₊₁ and L_z=2^iz (1≤i<k), the orbit coefficient 〈Δ(L_z)Φ,Δ(g∗L_z′)Φ〉 tests L_z⁻¹∗g∗L_z′∈K. By centrality and H∩Γ₁={0}, it is 1_{z+z′=v} for g∈K∗L_v and zero outside HΓᵢ. Thus the orbit is orthonormal and g∈K∗L_v shifts it by v. Build Uᵢ from w=r²+1 independent children by 4.7 with F(z)=L_z. Outcome η selects a character vector with sign (−1)^(η·v). Use elimination to find a nonzero dependence of the r²-bit labels and act on its selected children only. The signs cancel inside HΓᵢ and some overlap vanishes outside, so every branch hides HΓᵢ.",
+          "With U₁ and F(z)=z, take the annihilator basis of μ Fourier outcomes, padded to r. In batch i=2,…,k use Uᵢ and F(a,z)=(∏ⱼgⱼ^aⱼ)∗2^(i−1)z in fixed order. On a correct prefix HΓᵢ₋₁/HΓᵢ identifies with the binary layer, so F has layer coordinate Ta+z with T the unknown columns of gⱼ. In both cases the 4.7 Gram entries test equality of cosets; the control is a mixture of uniform coset states. Hence the initial samples are uniform on the residue annihilator and later outcomes are (Tᵀb,b) for uniform b. Solve for all columns and multiply by their lifts, preserving the leading basis residues. Use zero outputs on ambiguity. Each batch misses spanning with probability ≤2^(r²−μ) by the hyperplane union bound.",
+          "The at most k batches have ideal failure ≤k2^(r²−μ)≤1/16 and use L≤μ∑_{i=1}^k w^(k−i)≤N′ leaves before sampling. As 512N′A≤1, raw error is ≤1/32+5N′A≤1/16 since π>1. Ideal raw rejection is ≤LA. Accepted ideal leaves are normalized restrictions of Θ, with joint overlap ≥D(E₀)^(L/2)≥√(1−LA), so norm error ≤√(2N′A)≤1/16. Defer measurements and pad rejection by A.9. By A.10(c), total failure is ≤3/16+1/512<1/4. Reversible actions visit selected nodes once and preparation uses at most k ancestor converters, giving size N′ poly(β).",
+          "Let C=Gram(χ). For a class representative X∈n, center D=(b(Xχⱼ,χᵢ)) modulo 2^(κ−1); integrality makes this independent of the lift. For genuine h=1+2X, X has orthogonal 0,−1 eigenspaces, so its pairings have magnitude ≤R and are recovered exactly. Split by ker D and ker(D+C); invertible C gives disjoint children, at most r in all.",
+          "On each final line clear primal denominators, divide the gcd. Keep norm-one generators. Distinct unit lines are orthogonal by integrality and strict Cauchy–Schwarz. On generator success each unit reflection is a product of the recovered reflections, hence scalar by signs on the joint spaces. Its minus line is one such space, and the unit vector there is primitive. Bounded labels give polynomial bit cost for these equations and gcds; use A.9.",
+          "The original table is monotone in r,R, so use r=m+1 and R=145m². Then λ=O(log(4m)), κ−2≤2log m+2log log(4m)+O(1), log w≤2log m+O(1) and log μ=O(log(4m)). Thus log N≤4log²m+4log m log log(4m)+O(log(4m)). Exponentiate and absorb (4m)^O(1)P(β) into β^C_T, since m≤β."
+        ],
+        "statement": "For integers β≥r≥1 and rational R≥2 of at most β bits, a uniform circuit of size N(r,R) poly(β) takes an integral rank-r Gram matrix and a full-rank set (χᵢ) in J♯ with ∥χᵢ∥²≤R, of at most β bits total. It returns unit vectors on distinct lines and every unit line with probability ≥3/4. For β≥max(m,2), r≤m+1 and R≤145m², N times any fixed polynomial in β fits T(m,β) at sufficiently large C_T.",
+        "title": "Unit representatives"
+      },
+      "id": "5.2",
+      "op": "replace"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    }
+  ],
+  "title": "Minor-based label recovery for the simultaneous lattice sampler"
 }
