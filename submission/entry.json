@@ -1,4 +1,138 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "id": "5.2",
+      "op": "remove"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "J",
+          "2.2",
+          "2.4",
+          "3.1",
+          "3.4",
+          "4.1",
+          "4.7",
+          "params",
+          "notation",
+          "width",
+          "foundations"
+        ],
+        "proof": [
+          "First build a uniform N(r,R)poly(β)-size circuit U_ax: given β≥r≥1, rational R≥2, an integral rank-r Gram matrix and full-rank χᵢ∈J♯ with ∥χᵢ∥²≤R (≤β bits), it always returns sorted pairwise orthogonal unit-generated rank-1 sublattices of J in HNF, complete with probability ≥3/4. Put K={h∈O(J):h−1∈2n}. If h−1∈4n and h≠1, a shortest moved y∈J♯ gives hy−y=4v with 0<∥v∥≤∥y∥/2, so hv=v, contradicting b(hy−y,v)=4∥v∥². For h=1+2X∈K, h²−1=4(X+X²)∈4n gives h²=1, so p↦1−2p bijects B(J) with K (h∈K has self-adjoint p=(1−h)/2∈B(J); 1−2p is involutive and preserves J♯, hence J). K is elementary abelian of rank ≤r by simultaneous diagonalization, projections commute, and unit u∈J gives p_u=b(·,u)u∈B(J). Dual-to-primal composition is xGy; on J♯/2^κJ, 1+2X has inverse Σ_(t<κ)(−2X)^t and kernel x≡0 mod 2^(κ−1), giving Γ of 2.4. Cross terms with 2^iz vanish mod 2^(i+1), making Γᵢ/Γᵢ₊₁≅F₂^(r×r) central binary; K maps onto H with H∩Γ₁={0} by rigidity. For spanning Y=EM in dual basis E, row HNF uniquely gives M=UT (U∈GL_r(ℤ)), computing F(Y) of 3.4 in poly time. Equal-Gram dual bases differ by unique h∈O(J); if g∈Γ sends F(Y) to F(Y′), h induces g on J♯/2^κJ, so h−1∈2n (2^κJ⊆2J), hence h∈K, g∈H (g=0 gives h=1, injectivity). H preserves norms and permutes labels, so Θ hides H. Table 5.1 (R≥2) gives λ≥3, r≤2^(λ−3), R≤2^(λ−2), d=16λ², 2^(κ−2)≥dR/2>R, s/2≥√R, s_*≥√R, πd/4≥7+ln r, e^(−πd)≤1/(24r), κ−2≤log(dR)≤3λ, w,μ≤2^(2λ) (μ≤2^(2λ−6)+λ+log λ+5), log N≤7λ². Put A=(ν+r+rν)e^(−d)≤192r²λ²e^(−16λ²)≤2^(2+4λ)e^(−16λ²); e^16>2^23 and 11+4λ<16λ² give 512NA≤1. A.1 gives a dual basis with Gram–Schmidt lengths ≤√R; A.11 (a²=d, tol 1/(32Nν)) prepares ν width-s Gaussians within 1/(32N)+5rνe^(−πd). Let E impose spanning, ∥yⱼ∥≤s_*, |b(yⱼ,χᵢ)|<2^(κ−1). A.3 at x=d bounds norm and pairing failures by e^(−d), since (s²/π)(r+2d)≤s_*² and (s²/π)(1+2d)R<(dR)²≤2^(2κ−2). A.6 at s/2≥√R bounds proper-span mass by ½(1+2.01e^(−πd/4))^r≤3/4; r blocks of 4d draws fail to span with probability ≤r(3/4)^(4d)≤r e^(−d), giving D(E)≥1−A. Compute F on E, marking invalid branches separately. A valid label gives yⱼ mod 2^κJ; centered reduction mod 2^κ recovers b(yⱼ,χᵢ) exactly (b(2^κJ,χᵢ)⊆2^κℤ, |b(yⱼ,χᵢ)|<2^(κ−1)); invert the pairing map to erase Y and uncompute work (invalid branches keep Y). Overlap with clean Θ is ≥D(E)/√D(𝒴)≥1−A.",
+          "For 1≤i<k=κ−1 and Φ hiding HΓᵢ₊₁, centrality of Γᵢ/Γᵢ₊₁ and (HΓᵢ₊₁)∩Γᵢ=Γᵢ₊₁ (H∩Γ₁={0}) make ⟨Δ(2^iz)Φ,Δ(g·2^iz′)Φ⟩ equal 1_(z+z′=v) for g∈HΓᵢ₊₁·2^iv and 0 for g∉HΓᵢ (Γᵢ◁Γ). Thus Hadamards, ctrl-Δ(2^iz), Hadamards on w=r²+1 copies give Σ_η|η⟩|Φ_η⟩ where g=h·2^iv∈HΓᵢ acts as (−1)^(η·v) on |Φ_η⟩ (unit vectors with overlap 1 agree) and g∉HΓᵢ maps |Φ_η⟩ orthogonally. Store nonzero y∈F₂^w with Σ yⱼηⱼ=0 and let Δ′(g) fix (η,y) while acting on y-selected factors: phases multiply to 1 in HΓᵢ and selected overlaps vanish outside, so Uᵢ hides HΓᵢ. Its depth-(k−i) w-ary tree uses w^(k−i) leaves, visiting each node ≤1 time per action and ≤k times in prep. In 4.7 on n bits with F(v)⁻¹F(v′)∈HΓᵢ iff v+v′∈S, outcomes follow 2^(−n)Σ_(z∈S)(−1)^(o·z), uniform on S⊥; for dim S⊥≤r², μ draws miss spanning with probability ≤2^(r²−μ) by hyperplane union. Use U₁, F(z)=z to find H mod 2 and pick ≤r basis lifts gⱼ padded with 0 (reset to 0 if dim>r). For i=2,…,k use Uᵢ, F(a,z)=(∏ⱼgⱼ^aⱼ)·2^(i−1)z on F₂^r×F₂^(r×r): on a correct prefix gⱼ≡hⱼ·2^(i−1)zⱼ mod Γᵢ with B=(z₁,…,z_r), exponent-2 commutativity of H, centrality of Γᵢ₋₁/Γᵢ, and (HΓᵢ)∩Γᵢ₋₁=Γᵢ make overlaps test B(a+a′)+z+z′=0, giving samples (Bᵀb,b) with uniform b (dim S⊥=r²). Solve for B and update gⱼ←gⱼ·2^(i−1)zⱼ (reset to 0 if ambiguous). Induction recovers generators of H in k batches, ideal error ≤k·2^(r²−μ)≤1/16. Prepare all L=μΣ_(i=1)^k w^(k−i)≤2μw^(k−1)=N leaves before adaptive sampling, deferring measurements (A.8,A.9). Raw A.11 error ≤L(1/(32N)+5rνe^(−πd))≤1/32+5NA≤1/16; joint cleanup overlap ≥(1−A)^L≥1−NA gives norm error ≤√(2NA)≤1/16, so A.10(c) gives success >3/4. Put C=Gram(χ). For each returned x (rep X∈n), centered residues of −b(Xχⱼ,χᵢ) mod 2^(κ−1) define D (b(J,J♯)⊆ℤ), equaling Cp for true x=−p since |b(pχⱼ,χᵢ)|≤R<2^(κ−2). Split J_Q into nonzero intersections with ker D, ker(D−C) via stacked systems; invertibility of C keeps children disjoint (≤r spaces). On each final line W find primitive u∈J∩W by integer kernel and keep its HNF line iff ∥u∥=1; distinct unit lines are orthogonal by integrality and strict Cauchy–Schwarz. On success, each unit reflection 1−2p_u∈K is a product of generating reflections, acting by one sign on each joint eigenspace, forcing Q u to be a final line; integrality makes u primitive, so its axis appears. Sort and pad; poly(β)-bit data and A.9 give U_ax. Monotonicity at r≤m+1, R≤65m² gives λ=O(log 4m), κ−2≤2log m+2log log 4m+O(1), log w≤2log m+O(1), log μ=O(log 4m), so N(r,R)P(β)≤T(m,β) for large C_T (m≤β).",
+          "Call m independent χᵢ∈Λ♯ of norm ≤8m short advice. Given it, decode t+Λ by C: round coefficients of qt in χ (q=32m²) to get qt′∈Λ♯ with ∥t−t′∥≤m·8m/(2q)=1/8. Smith form gives K=ker(b(t′,·) mod ℤ)⊆Λ of index ≤q and cyclic-lift cosets x∈t′+Λ⊆K♯. For each x take θ∈[1/2,3/2) with θ≡−b(x,x) mod ℤ and adjoin e⊥Λ, ∥e∥²=θ; J=K+ℤ(x+e) is integral of rank m+1, with independent dual vectors e/θ and χᵢ+(round(b(χᵢ,x))−b(χᵢ,x))e/θ (integral pairings, Λ-projection) of squared norms ≤2, 64m²+½≤65m². Run U_ax at R=65m² k times; for each sign of each unit generator with e-coordinate 1, subtract e and add t−t′, returning it iff its b-norm <1/2, else none. A valid z (∥z∥<1/2) gives z⁺=z+t′−t of norm <5/8 in one coset x+K with ∥z⁺∥²≡b(x,x) mod ℤ, so θ=1−∥z⁺∥²∈(39/64,1] and z⁺+e∈J is unit; failure ≤4^(−k), uniqueness by λ₁(Λ)≥1. Pad to q cosets at common poly(β) bit bound for uniform C (A.9). Set S=b(·,Σ·), c_S=Σ⁻¹c (S-dual Σ⁻¹Λ♯ has pairings b(y,eᵢ) and squared distances b(y−c,Σ⁻¹(y−c))) and run B.1 in S with C at k=⌈log₂(4/ε)⌉. Width permits A.5 at λ₀=1, x=2ln(8/ε), giving δ_C≤4^(−k)+e^(−x)≤5ε²/64≤1/2 and δ_Λ≤2e^(−x)=ε²/32≤1/3, so B.2 bounds error by √(2δ_C+3δ_Λ)+ε/2≤ε. B.1 uses C°, (C°)⁻¹, poly(β)-bit log M and labels, costing N(m+1,65m²)poly(β). Store dual vectors as labels v=(b(y,eⱼ))ⱼ, starting from coordinate unit labels (e*_i) with M=max vᵢᵀG⁻¹vᵢ. While M>64m², set a=⌈M/(64m²)⌉≥2, b′=ab; the same labels give y/a∈Λ^(♯,b′) of b′-squared-norm ≤64m². Sample for b′ at Σ=8mI, c=0, ε=1/8, retaining independent draws of b′-squared-norm ≤16m². Width holds as (1+√(4ln64))²<16π, while (1+√6)²<4π gives A.2(b) tail ≤e^(−3) above 16m² and A.5 (S=2mb′,x=3)+A.6(b) proper-span mass ≤½+e^(−3). Conditional acceptance ≥½−2e^(−3)−1/8>1/4 (≤4m expected draws/stage). In b, new M≤16m²a<M/4+16m²<M/2, so O(bitlength(M_init)) stages terminate almost surely. Retained labels satisfy |vⱼ|≤√M_init∥eⱼ∥ (poly(β) bits). A₀ takes G alone and outputs final labels; A₁ converts by G⁻¹ and samples with error ≤ε conditionally on χ and prior calls (A.9), within T(m,β) expected advice steps, worst-case sampling steps, and peak qubits (reusing qubits)."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "1.5",
+          "foundations"
+        ],
+        "proof": [
+          "Run A₀ of 1.5 on G, convert labels by G⁻¹, and repeat U_ax of 1.5 at R=64m² until m axes appear. Their primitive generators form integral U with UᵀGU=I and det U=±1 (det G=1). Fresh certified runs succeed with probability ≥3/4 (A.9), terminating almost surely in ≤4/3 expected trials; reusing qubits fits T(m,β)."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    }
+  ],
+  "title": "Self-contained sub-120 proof via orthonormal-orbit conversion and simultaneous lifting"
 }
