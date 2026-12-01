@@ -4,15 +4,15 @@
       "check": "lattice_gate",
       "inputs": {
         "entry": [
-          "eNqrVkrNKymqVLKqVkpNySwpVrKKjtVRKsksyUlVslIKSk1LLUrNS05VKCjKz09TAKKQjNT8otRcBUM9Q4XEvBQF5/yi/JycxKJKoIipUq2OUkEiUEeJklVeaU5OLQANCiA7"
+          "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"
         ]
       }
     }
   ],
   "claims": [
-    "The supplied manuscript establishes both protected targets under rules.md.\nLATTICE-STATE dd9db8f05335919bb720f0e22c52b3eaaddb564a0c87286243d9afab1751af9e DEPTH 0 LINES 632"
+    "The supplied manuscript establishes both protected targets under rules.md.\nLATTICE-STATE a06a58fce70a1f7bf2f3c6d15f7018e9cbfa222d2185f57e77a34e303a43b9eb DEPTH 1 LINES 607"
   ],
   "experiments": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5",
+  "title": "Direct coset embedding for decoding",
   "version": 1
 }

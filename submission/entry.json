@@ -1,4 +1,27 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "2.3",
+          "5.2",
+          "foundations"
+        ],
+        "proof": [
+          "Two valid answers differ by a lattice vector of norm less than 1, hence are equal by integrality. Put q = ⌈48m^(3/2)⌉. Nearest-plane rounding [Bab86] in the basis (χᵢ/q) gives t′ with ∥t−t′∥ ≤ 12m√m/(2q) ≤ 1/8, since each orthogonal rounding error is at most half the corresponding Gram–Schmidt length. In particular qt′ ∈ Λ♯.",
+          "Take Λ′ to be the kernel on Λ of b(t′,·) modulo ℤ. Its quotient is a cyclic subgroup of (1/q)ℤ/ℤ. Compute a basis of Λ′ and representatives vⱼ by Smith form applied to the single congruence q b(t′,·) = 0 modulo q. For each representative put x = t′ + vⱼ, so x ∈ Λ′♯. Set θ to the unique element of [1/2,3/2) congruent to −b(x,x) modulo ℤ. Adjoin e₀ orthogonal to its rational span with squared norm θ, and form J = Λ′ ⊕ ℤ(x+e₀). The new Gram entries are integers by the choices of x and θ.",
+          "For 5.2 use the full-rank set consisting of d₀ = e₀/θ and dᵢ = χᵢ + (round(b(χᵢ,x))−b(χᵢ,x))d₀. Their pairings with x+e₀ are integers and their pairings with Λ′ are unchanged from 0 and χᵢ. Independence follows by projection onto Λ′ and the nonzero e₀ coordinate of d₀. Their squared norms are at most 2 for d₀ and 144m²+1/2 for the others, by orthogonality.",
+          "For each J run 5.2 independently ⌈log₂(1/ε)/2⌉ times with R=145m². For every rank-one result inspect both signs of its generator and keep those with e₀ coordinate 1. Subtract e₀ and add t−t′ to obtain candidates in t+Λ. Return the first of norm strictly less than 1/2, or ‘none’. If z is a valid answer, take the coset with z⁺ = z+t′−t ∈ x+Λ′. Then b(z⁺,z⁺) ≡ b(x,x) modulo ℤ, and ∥z⁺∥ < 5/8 implies 1−b(z⁺,z⁺) ∈ (39/64,1]. This is θ, so z⁺+e₀ is a unit vector. By 2.3(d) its rank-one summand is found on each successful run of 5.2 for that coset, with failure across all runs at most (1/4)^⌈log₂(1/ε)/2⌉ ≤ ε.",
+          "All rounding, congruence, Gram and output computations have polynomial bit cost by Convention A.9. In particular the coset representatives may be taken as the first at most q multiples of a lift of the Smith generator. Pad to q coset slots and use a common polynomial bound in β on transformed input lengths, so circuit parameters require only m, β and ε. The fixed number of calls is polynomial in β, and A.9 implements the arithmetic with polynomial overhead, giving the stated uniform size."
+        ]
+      },
+      "id": "6.3",
+      "op": "replace"
+    }
+  ],
+  "title": "Direct coset embedding for decoding"
 }
