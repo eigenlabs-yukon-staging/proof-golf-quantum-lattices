@@ -1,0 +1,41 @@
+{
+  "title": "Unreviewed example · shorter scaling, embedding, and elementary arguments",
+  "edits": [
+    {
+      "op": "replace",
+      "id": "7.5",
+      "fields": {
+        "proof": [
+          "Start with the dual basis X of norm L₀ (its Gram matrix is G⁻¹, so log max(2,L₀) is polynomial in β). Return X whenever its norm L ≤ 12m. Otherwise set k = ⌈2 log L₀⌉ and a = ⌈(L/(12m))²⌉. For ab the dual is Λ♯/a, and X/a has norm L/√a ≤ 12m. Run 7.4 with error ε/k, propagating failure. Multiplying its output by a gives a full-rank set in Λ♯ of norm ≤ 6m√a ≤ L/√2, since a ≤ 2(L/(12m))². Iterate. At most k calls suffice, hence failure probability ≤ ε. The integer coordinates b(y,eᵢ) of each retained vector have magnitude ≤ L₀‖eᵢ‖, and a ≤ 2L₀², so all call inputs and outputs have polynomial bit length. The stated step and space bounds follow from 7.4 and k = poly(β)."
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "id": "6.1",
+      "fields": {
+        "proof": [
+          "Write u = x₀ + e₀. Its pairings with Λ′ are integral by duality, and b(u,u) = b(x₀,x₀)+ϑ is integral. Thus J is integral of rank m+1 since u has nonzero last coordinate. Translation by e₀ adds ϑ to squared norms on x₀+Λ′, proving (b). On (Λ′,u), χ₀ has pairings (0,1) and χ′ᵢ has pairings (b(χᵢ,·),nᵢ), all integral. Projection sends the latter vectors to the independent χᵢ and χ₀ to zero, so together they have full rank. Orthogonality gives ‖χ₀‖²=1/ϑ and ‖χ′ᵢ‖²=‖χᵢ‖²+(nᵢ−b(χᵢ,x₀))²/ϑ ≤ ‖χᵢ‖²+1/(4ϑ)."
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "id": "5.3",
+      "fields": {
+        "proof": [
+          "By 2.3(d) each listed summand uses a nonempty set of atoms, disjoint across a list. Only the list of all atoms attains their total count. It therefore wins whenever any run of 5.2 succeeds. Independence bounds the chance that all runs fail by (1/4)^⌈log₂(1/ε)/2⌉ ≤ ε."
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "id": "2.1",
+      "fields": {
+        "proof": [
+          "Take a shortest moved y. Then v=(hy−y)/4 ∈ L has 0<‖v‖≤‖y‖/2, so hv=v. Isometry gives b(y,v)=b(hy,hv)=b(y,v)+4‖v‖², a contradiction."
+        ]
+      }
+    }
+  ]
+}

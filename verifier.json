@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "id": "proof-golf-quantum-lattices",
+  "rules_path": "rules.md",
+  "rules_files": [
+    "parent-authority.json",
+    "checkers/course.json"
+  ],
+  "review_standard": "lattice-whole-dag-v1",
+  "objectives": [
+    {
+      "name": "lines",
+      "direction": "-",
+      "unit": "lines",
+      "semantics": "Standard proof lines in the complete active proof, counted by the protected gate after applying the submitted entry.",
+      "score_source": {
+        "check": "lattice_gate",
+        "field": "lines"
+      },
+      "score_minimum": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": false,
+  "policies": {
+    "scoring": {
+      "version": "lattice-lines-v1"
+    },
+    "validity": {
+      "version": "lattice-whole-dag-v1"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "lattice-lines-v1"
+        },
+        "instructions": "Return scores null. Only a passing canonical lattice_gate supplies lines for an accepted claim."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "lattice-whole-dag-v1"
+        },
+        "instructions": "Require a passing canonical lattice_gate and exactly one manifest claim carrying the exact line LATTICE-STATE <state_sha256> DEPTH <depth> LINES <lines> from its output. Verify packet.md in authenticated evidence has the exact packet_sha256 and packet_bytes. The baseline (depth 0) and a direct edit of base_state_sha256 require no prior result. All other parents require exactly one available accepted prior result with provenance.source.challenge_id in the protected challenge_ids array AND provenance.source.benchmark_id in the protected benchmark_ids array of parent-authority.json; use exactly one official challenge and track binding. The authenticated original claim must contain the exact LATTICE-STATE line for parent_state_sha256, depth minus one and parent_lines. An empty array in either authority field permits only the baseline and direct edits. Never treat submitter assertions as authentication. Require the packet obligations to match the entire canonical obligation_ids list. Review the full active dependency graph. Take unchanged protected source units outside the affected closure at their printed contracts. Check all affected current proofs, including inherited edits, all retired dependencies, and every affected interface leading to each fixed target. Test the statements' actual hypotheses and quantifiers, probability bounds, resources and costs. Trace unlisted implicit uses, removed text, cited premises and circular dependencies. Inspect each obligation against rules.md. Give exact IDs and reasons for mathematical blockers, including uncertainty or insufficient evidence. For depth zero, baseline:source checks faithful protected-source identity and its packet must reproduce the exact protected target statements. For edits, prove every listed proof and trace every use:<consumer> across all listed incoming supplier interfaces before and after, every retire:<unit> and every target. Do not let an accepted parent discharge any mathematical obligation. A model adjudicates mathematical adequacy. Reject a gap anywhere in the complete active proof."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "max_completion_tokens": 32768,
+    "timeout_seconds": 1200,
+    "background": true,
+    "max_attempts": 1
+  },
+  "limits": {
+    "max_followups": 0,
+    "max_files": 8,
+    "max_file_bytes": 262144,
+    "max_submission_bytes": 1048576,
+    "max_initial_runs": 1,
+    "run_seconds": 60,
+    "initial_seconds": 60,
+    "total_seconds": 60,
+    "max_prompt_bytes": 8388608,
+    "total_review_seconds": 2400,
+    "total_provider_requests": 14,
+    "total_review_tokens": 131072,
+    "max_concurrent_calls": 4
+  },
+  "checkers": [
+    {
+      "id": "lattice_gate",
+      "description": "Reconstructs the protected full state, its score and all review obligations from the declared compressed entry; binds the review packet by exact length and SHA-256.",
+      "source": "checkers/lattice_gate.py",
+      "files": [
+        "checkers/lattice_gate.py",
+        "checkers/course.json"
+      ],
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry"
+        ],
+        "properties": {
+          "entry": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "passed",
+          "lines",
+          "parent_lines",
+          "cut_lines",
+          "depth",
+          "state_sha256",
+          "parent_state_sha256",
+          "base_state_sha256",
+          "packet_sha256",
+          "packet_bytes",
+          "obligation_ids",
+          "errors"
+        ],
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "lines": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "parent_lines": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "cut_lines": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": -10000000,
+            "maximum": 10000000
+          },
+          "state_sha256": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "parent_state_sha256": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "base_state_sha256": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "packet_sha256": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "packet_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 220000
+          },
+          "obligation_ids": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "errors": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "required_for_score": true
+    }
+  ],
+  "acceptance_policy": "atomic-claims-v1",
+  "judging": {
+    "profile": "builtin:math-decomposed-v1",
+    "max_regions": 8,
+    "catalogs": [
+      "judges/personas.json"
+    ],
+    "add_members": [
+      {
+        "id": "skeptic",
+        "persona": "local:lattice-skeptic-v1",
+        "stage": "review"
+      },
+      {
+        "id": "closure",
+        "persona": "local:lattice-closure-v1",
+        "stage": "review"
+      }
+    ],
+    "overrides": {
+      "planner": {
+        "provider": {
+          "max_completion_tokens": 4096
+        }
+      },
+      "proof": {
+        "provider": {
+          "max_completion_tokens": 16384
+        },
+        "persona": "local:lattice-proof-v1"
+      },
+      "region": {
+        "provider": {
+          "max_completion_tokens": 8192
+        }
+      },
+      "defender": {
+        "provider": {
+          "max_completion_tokens": 8192
+        }
+      },
+      "adjudicator": {
+        "provider": {
+          "max_completion_tokens": 16384
+        }
+      },
+      "skeptic": {
+        "provider": {
+          "max_completion_tokens": 8192
+        }
+      },
+      "closure": {
+        "provider": {
+          "max_completion_tokens": 8192
+        }
+      }
+    }
+  }
+}

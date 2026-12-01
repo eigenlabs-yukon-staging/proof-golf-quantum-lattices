@@ -1,0 +1,6 @@
+{
+  "name": "proof-golf-quantum-lattices",
+  "description": "Shorten the joint proof of the rotated-integer-grid and dual discrete Gaussian results with whole-state mathematical review.",
+  "kind": "llm-verifier",
+  "templateVersion": "939a35dbb233c062ae514bd9abc62d3168eba1fc"
+}

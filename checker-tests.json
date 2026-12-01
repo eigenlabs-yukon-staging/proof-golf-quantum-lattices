@@ -1,0 +1,78 @@
+[
+  {
+    "id": "published-reference",
+    "check": "lattice_gate",
+    "inputs": {
+      "entry": [
+        "eNqrVkrNKymqVLKqVkpNySwpVrKKjtVRKsksyUlVslIqKE3KySzOSE3RLUpNSy1KzUtOVarVUSpIBDJLlKzySnNyagEF3BeL"
+      ]
+    },
+    "expected": {
+      "passed": true,
+      "depth": 0,
+      "lines": 632
+    }
+  },
+  {
+    "id": "twelve-line-cut-needs-math-review",
+    "check": "lattice_gate",
+    "inputs": {
+      "entry": [
+        "eNqNVcFu20YQ/ZUBTyREUZFiJ4BRH9pDgxYpUqQBGqBIgSW5Ejcmd9XdJRXWMOD6EgfIJT0UaHsrei8gwCiK3vwB9jdUX9I3S8l2ixxyEFfc3Zl58+bN8DiS2ts+OjiOZKm8iw6+OY7mStal472lNWaOvegrL6ynlfIV+UpS2YqacuGUo+dk5qSNbejx5uyUYjihR1Y01Ahv1SvClUebH/6+/CslZ6g2Cxy8imcp3074dGnqXptGwaPSdLVOMnoqfWs1XK8qqWUnLbHXIQht3vxO01mT0RMgsSvlJDnp6YgOafP2fBZCsPPN2zckdEliOIgfT2KYJcnlGicZfWosifw2GyC5+nXz8x8TkQaz5xNBldhFnWzOfxG3oZ+2mh5mewMh0lr4urqYHKUEwpZiIbzSC5oLVbdWZvRFW3u1rHve5ERM65etp7wHtoXqpMM6b+t6bIU+CskwEQzmhluO/KC5ARHwzMCo0oWkYW92J8OMPvPSCo/gH3tqjGN+ClHXjlw7n6tCpgRqYbsFycBzkata+T54u7rI6Bm4UdrLBQpQGGNLpeHSUR73qfzn4reE4UlRVGSlF0rLkjpZeJBRiU6izgutfFvKATKX5PQntsOSbksTgPPR5TroAxADTsQFRS7cGuhyg9M7asmVp1rqha8GqM4DXYlFLoOdWwokmJtWl47mpq7NiubWNKFyfIElw/5iFl304iSNVBkdRA+z/SiNzBJ/rVzWcBKdpO/tiq+t8pJauHnF2h+RxMLcQ9VCWdTbDRJBMU/XJOyWT8vo+6A78D1wkcdt2iZwlcfsLOVHMrp+x8LcGXGeraPP7+5xDYJumtF0q4d2K1z9vbRoOYHq35YPPnDd1dCo0YyCMZMowRGCeUPuuxZAy6A7aFWH3EYhg6DvjmUc52jTJ5riYb9NUrp+zY448k3u8b10moTscHi6Run/d57H16+xm17+maSaFZXSUPxdvl9a8xKSYqhOch25X4Ed6t5qzTFmH5RayiXuYKBR8LoLDFS4wlwEiXmzkDw52KgfRMXNF0hETtZXZmF0qMy2O6HX4Abr5fpwOgFP7HrYDmkNJ2Fj9zaKOaHN+Y+7HENB0ZtszrL/7+3pJN67fndXhg+y6QfK8JOeZtn9uEyGZqyVC33QNg3DbF0YMJCDbJbIiecLNCO8aVxKpXIvDfgmUVjj+CKbc23rfiAbr+E+KAo2eHKzh1IosGg8RFigyzwrn3etnBtIfcWXbia40D1ZjE242s9mQFcUUpYONjd1u+1WDlxUgnd8JXwIDmMXxhWLNp5O9pJvMdYx7TdnZ3i9ukgmM5752+l1S+R+dv8DiXwmjniauspYzDkenB2I7MN40dQdxlWPgvbJZI825+f4FrGa732ECnb4ITCePX6TWVBa1R12yM+ZRuIbuxUTD88uOczhK63CH34f7W2d8BwUoBNfZVGqoPw7qczeo4kXaeSVryX2/ErWnRzXGMXjovVjzQyP8SGuxlZ2Sq6QeLREd2sfHWiI/uRfxn8OVg=="
+      ]
+    },
+    "expected": {
+      "passed": true,
+      "depth": 1,
+      "cut_lines": 12
+    }
+  },
+  {
+    "id": "immutable-target",
+    "check": "lattice_gate",
+    "inputs": {
+      "entry": [
+        "eNoNzDsKgDAQRdG9vDoKFjazFbGIZJDA5MM4ESRk76a7nOJ2cDb9QB0coj2goyMGELZ1h0OpM5VTeRnjdLBowpNiSs38JbyY15sNw6F6nTNQbiLjBw91Hdk="
+      ]
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "dangling-use",
+    "check": "lattice_gate",
+    "inputs": {
+      "entry": [
+        "eNoNjDsKwCAQBe/yapMmkGKvElIILrKwUfETCOLds90wAzPBqdcPNMFBegNdExJAOPcDDrkYVn7yy1i3Q5eubCr4FFVS3Eaz4FB8tREoDdX1A5VHHCY="
+      ]
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "cycle",
+    "check": "lattice_gate",
+    "inputs": {
+      "entry": [
+        "eNoVjEEKwCAMBP+yZ+mllEK+UjyIpiAEK5oeRPx709PODstOcNE2QBOcsnbQNXFnltR/l7j+Cud2wC+HnEBWdjg81bBxlRAZyztoVmFzcURLG9fQ7BxUXpH1AeWVIaA="
+      ]
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "insufficient-cut",
+    "check": "lattice_gate",
+    "inputs": {
+      "entry": [
+        "eNo9jEEKAyEQBP/SZxNIjv4hLwg5LDpCs4MrOhKC+Pe4l711FVQPSLb6gx+QSGvw74FE0dhOZzQVeLyY9+PbdmI6MC7zvD/gcJQ1qxTdgmB+3BUwt54SA9f9LXQ7u7LVRfC5q84/n/ko6Q=="
+      ]
+    },
+    "expected": {
+      "passed": false
+    }
+  }
+]

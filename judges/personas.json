@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "personas": [
+    {
+      "id": "local:lattice-proof-v1",
+      "instructions_path": "judges/proof.md"
+    },
+    {
+      "id": "local:lattice-skeptic-v1",
+      "instructions_path": "judges/skeptic.md"
+    },
+    {
+      "id": "local:lattice-closure-v1",
+      "instructions_path": "judges/closure.md"
+    }
+  ],
+  "profiles": []
+}
