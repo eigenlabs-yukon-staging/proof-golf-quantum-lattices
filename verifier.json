@@ -70,7 +70,7 @@
     "max_prompt_bytes": 8388608,
     "total_review_seconds": 2400,
     "total_provider_requests": 14,
-    "total_review_tokens": 131072,
+    "total_review_tokens": 393216,
     "max_concurrent_calls": 4
   },
   "checkers": [
@@ -217,7 +217,7 @@
       },
       "region": {
         "provider": {
-          "max_completion_tokens": 8192
+          "max_completion_tokens": 24576
         },
         "persona": "local:lattice-region-v1"
       },
@@ -233,12 +233,12 @@
       },
       "skeptic": {
         "provider": {
-          "max_completion_tokens": 8192
+          "max_completion_tokens": 16384
         }
       },
       "closure": {
         "provider": {
-          "max_completion_tokens": 8192
+          "max_completion_tokens": 16384
         }
       }
     }
