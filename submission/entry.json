@@ -1,4 +1,134 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "3.3",
+          "3.4",
+          "2.1",
+          "2.5",
+          "foundations"
+        ],
+        "proof": [
+          "Within a fixed (Gram(B),T) label, equal-Gram bases differ by a unique isometry of J♯ and hence of J. If their reduced bases agree, the isometry is trivial by 2.1, as 2^κJ⊆4J♯. This gives injective labels and unit normalization. A translate by a class g can meet a label only if the isometry between the corresponding bases realizes g on the quotient, as the bases generate it. By 2.5(d), this requires g∈H. Each g∈H permutes the bases within each Gram class and preserves f(B,T), so fixes Θ. This proves hiding.",
+          "Proof. Let (v_{i}) be the basis of J^{♯}that Lemma A.1 computes from (χ_{i}); its Gram–Schmidt\nvectors have norm at most R^{1/2}. We have κ ≥6, by (3.2), and the vectors χ_{i} have norm at\nmost R^{1/2} ≤s_{∗}; hence Θ is defined. Let D(Y ) = ∏\n_{j} D_{J}♯_{,s}(y_{j}) for Y ∈(J^{♯})^{ν}, in the notation\nof Appendix A.2. By (3.1) the squared amplitudes of Θ are the conditional probabilities\nD(Y )/D(Y), for Y ∈Y. For Y ∈Y let F(Y ) be the string of the three entries in (3.1),\nand for other Y let F(Y ) = ⋆, a fixed string that is not of this form. By label injectivity and Lemma 3.3, F is injective on Y.\nStep 1: recovery of Y from F(Y ). We define a function F ^{′} from strings to tuples; put\nF ^{′}(⋆) = 0. For other strings let a ∈(J^{♯}/2^{κ}J)^{r} and T be the first and the last entry of the\nstring. For each j ≤ν and each i let α_{ij} ∈(−2^{κ−1}, 2^{κ−1}] be the number to which b(y, χ_{i})\nis congruent modulo 2^{κ} for all y in the class ∑\n_{l} a_{l}T_{lj}, and let y^{′}\n_{j} be the vector of J_{Q} with\nb(y^{′}\n_{j}, χ_{i}) = α_{ij} for all i. If y^{′}\n_{j} ∈J^{♯}for all j, the value of F ′ is (y^{′}\n_{j})_{j}, and otherwise 0. If\nY ∈Y has |b(y_{j}, χ_{i})| < 2^{κ−1} for all i and j, then F ^{′}(F(Y )) = Y , as Y = B_{Y} T_{Y} .\nStep 2: the circuit. Lemma A.11 applies to J^{♯}, the basis (v_{i}), the width s and d in place\nof a^{2}, as s = (dR)^{1/2} and e^{−πd} ≤1/(24r). By ν applications with the error bound ε/ν,\nand with a bound poly(β, d) for the total bit length of the data in place of β, the circuit\nprepares a state within ε + 5rν e^{−πd} of ∑\n_{Y} D(Y )^{1/2}|Y ⟩. Then the circuit computes F(Y )\ninto fresh qubits, and subtracts F ^{′}(F(Y )) from the register of Y . These operations map\n∑\n_{Y} D(Y )^{1/2}|Y ⟩⊗|0⟩to the unit vector\nΞ =\n∑\n_{Y} D(Y )^{1/2}|Y −F ′(F(Y ))⟩|F(Y )⟩.\nStep 3: the error. Let Y^{′} be the set of tuples with |b(y_{j}, χ_{i})| < 2^{κ−1} for all i and j, and\nδ = 1 −D(Y ∩Y^{′}). The coefficient of |F(Y )⟩in Θ is (D(Y )/D(Y))^{1/2} for Y ∈Y; the\nfirst register of Ξ contains 0 in the terms with Y ∈Y ∩Y^{′}; and no coefficient is negative.\nTherefore ⟨|0⟩⊗Θ, Ξ⟩≥D(Y ∩Y^{′}) D(Y)^{−1/2} ≥1 −δ, and ∥Ξ −|0⟩⊗Θ∥≤(2δ)^{1/2}. We\nshow that δ ≤(ν + r + rν) e^{−d}; as ν = 4rd and d ≥9 + 4 ln r, the term 5rν e^{−πd} is at\nmost (\n√\n3 −\n√\n2) (rν e^{−d})^{1/2}, and the assertion follows. In the following estimates the tuple\nY = (y_{j})_{j} has the distribution D.\n• Norms. By Lemma A.2(b) for A = 1 and x = d, in the form of Remark A.3, and\nbecause ^{s2}\n_{π} (r + 2d) ≤s^{2}\n_{∗}, we have ∥y_{j}∥> s_{∗}with probability at most e^{−d}.\n• Rank. By Lemma A.6(a) for the width s/2 ≥R^{1/2}, ρ_{2/s}(J) ≤(1 + 2.01 e^{−πd/4})^{r} ≤(3/2),\nas πd/4 ≥7 + ln r. Hence, by Lemma A.6(b), a sample lies in a given proper subspace\nwith probability at most (3/4). Divide the indices 1, . . . , ν into r blocks of 4d indices. If\nthe vectors y_{j} with indices in the blocks that precede a given block do not span J_{Q},\nthen, conditionally on these vectors, all vectors y_{j} with indices in the given block lie\nin their span with probability at most ((3/4))^{4d} ≤e^{−d}. If Y does not span J_{Q}, then for\nsome block the vectors y_{j} with indices in the preceding blocks do not span J_{Q} and\nthose with indices in this block lie in their span.\n• Inner products. By Lemma A.2(b) for the operator y ↦b(χ_{i}, y)χ_{i}, whose trace and\nnorm are at most R, and for x = d, we have\n|b(y_{j}, χ_{i})| ≥s R^{1/2} 1 + (2d)^{1/2}\n(2π)^{1/2}\n= R d_{1/2} 1 + (2d)^{1/2}\n(2π)^{1/2}\nwith probability at most e^{−d}; and the right-hand side is less than dR ≤2^{κ−1}, by (3.2),\nas 1 + (2d)^{1/2} < (2πd)^{1/2}."
+        ],
+        "statement": "Proposition 3.8 (Preparation of the class state). Let the following be given:\n• rational numbers R ≥2 and 0 < ε ≤\n1\n_{2}, and a full-rank set (χ_{i})_{i≤r} in J^{♯}with\n∥χ_{i}∥^{2} ≤R; let G, (χ_{i}), R and ε have at most β bits in total;\n• integers d ≥9 + 4 ln r and κ with\n2^{κ} ≥2dR.\n(3.2)\nPut ν = 4rd, s^{2} = dR and s^{2}\n_{∗}=\n1\n_{3}s^{2}(r + 2d), and let Θ be the class state for these\nparameters. Then there is a unitary circuit that takes G and (χ_{i}) as input (Definition A.8\nand Convention A.9), maps |0⟩to within\n(3 (ν + r + rν) e^{−d})^{1/2} + ε\nof Θ ⊗|0⟩, and can be constructed from r, β, R, d, κ and ε in poly(β, d, κ, log(1/ε)) steps. For these parameters Θ is a unit vector that hides H in the representation of Definition 3.4."
+      },
+      "id": "3.8",
+      "op": "replace"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "4.4",
+          "4.1",
+          "3.4",
+          "4.8",
+          "4.9",
+          "foundations"
+        ],
+        "proof": [
+          "To build a register at level i, take a full w-ary tree of depth k−i with Prep at the leaves and Construction 4.3 bottom-up at the internal nodes. The ideal leaf hides H=HΓ_k since Γ_k is trivial. Proposition 4.4 makes each ideal parent hide the next larger subgroup, giving HΓᵢ at the root. Each controlled action sends the same input g to children selected by the node's stored y and identity to the others, with temporary controls uncomputed by A.9. It acts at most once per node of a subtree, so a depth-d action costs O(w^d poly(Q)). Each tree level therefore contributes O(w^(k−i) poly(Q)) to preparation, including its conversion arithmetic. Denote the resulting unitary preparation by Uᵢ.",
+          "Algorithm 4.10 (Lifting; following [IMS03, proof of Theorem 13]). The algorithm uses\nthe preparations U₁,…,U_k constructed below. Its output is a list of r elements of Γ.\n1. Apply U_{1} to µ sets of fresh qubits, one after the other, and apply Fourier sampling to\neach register with respect to the map of Lemma 4.9(a). Compute a basis of the space\nof vectors orthogonal to all outcomes, and let L_{1} be the list of its first r members\n(of all members, followed by entries 0 up to length r, if there are fewer than r), as\nelements of Γ.\n2. For i = 2, . . . , k: let L_{i} be the empty list; for each g ∈L_{i−1}, apply U_{i} to µ sets of\nfresh qubits, and apply Fourier sampling to each register with respect to the map of\nLemma 4.9(b). If the space of vectors orthogonal to all outcomes contains exactly one\nvector (1, z), append g ∗2^{i−1}z to L_{i}; otherwise append 0.\nThe output is L_{k}.",
+          "Proof. Step 1: the size of the circuit. As w −1 = r^{2}, the circuit Prep is applied at most\nµ w^{k−1} +\n∑\n_{i≥2} rµ w^{k−i} ≤µ w^{k−1}(\n1 +\nr\nw −1\n)\n≤N\ntimes. The tree and controlled action cost polynomial overhead in Q per leaf, using k=O(Q) from the product register length. Thus the size is at most N poly(Q).\nStep 2: the approximation error. As the U_{i} act on fresh qubits and do not depend on\noutcomes, we may assume that they are applied first. If the states that the U_{i} prepare are\nreplaced by the ideal tree states that hide HΓ_{i}, then telescoping the leaf preparations and applying Fact A.10(c) changes any event probability by at most Nε₁.\nStep 3: the output. After this replacement, each of the at most 1+r(k −1) ≤κ(r +1) spaces\nS of Lemma 4.9 is found with probability at least 1 −1/(16κ(r + 1)), given that the spaces\non which it depends have been found, by Lemma 4.8 with D = r^{2}. Suppose that all of them\nare found. By Lemma 4.9, L_{1} is a list of elements of HΓ_{1} whose nonzero residues modulo 2\nform a basis of the space S of Lemma 4.9(a), and by induction L_{i} is a list of elements of\nHΓ_{i} with the same residues modulo 2. Hence L_{k} consists of elements of H. It generates H,\nbecause the reduction modulo 2 is injective on H."
+        ],
+        "statement": "Theorem 4.11 (Generators of H). Let Prep of size ≤Q prepare within ε₁ of a class state Θ that hides H, with clean ideal ancillas. Let Q also bound the class controlled action, group arithmetic, and binary elimination circuits used below. Put N=2μw^(κ−2) in the parameters of 4.1. The algorithm outputs r group elements, generating H with probability ≥1−1/16−Nε₁, in size N poly(Q) and at most N calls to Prep."
+      },
+      "id": "4.11",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "2.3",
+          "2.5",
+          "3.8",
+          "4.11",
+          "5.1"
+        ],
+        "proof": [
+          "Proof. The circuit first executes Algorithm 4.10, where the circuit Prep of Theorem 4.11 is\nthat of Proposition 3.8 for ε = 1/(16N), with a bound poly(β) for the total bit length of\nthe input, R and ε in place of β. In the notation of Theorem 4.11 we have ε_{1} ≤1/(8N),\nby Lemma 5.1(b), and Q = poly(β), as κ, d and log N are poly(β). By Theorem 4.11 the\noutput of Algorithm 4.10 generates H with probability at least 1 −(1/16) −(1/8) > (3/4). The circuit\nthen carries out Step 1 for each member x of this output, and after that Step 2.\nStep 1: projections. Let X ∈n be a map whose matrix represents x. For all i and j the\nnumber b(Xχ_{i}, χ_{j}) is an integer, as Xχ_{i} ∈J, and x determines it modulo 2^{κ−1}. Let n_{ij} be\nthe integer in (−2^{κ−2}, 2^{κ−2}] that is congruent to −b(Xχ_{i}, χ_{j}) modulo 2^{κ−1}, and p the linear\nmap with b(pχ_{i}, χ_{j}) = n_{ij} for all i and j. Test in exact arithmetic whether p ∈B(J), that\nis, p^{2} = p = p^{†} and pJ^{♯}⊆J, and retain p if p ∈B(J). If x ∈H is the class of the matrix of\n−p_{0} with p_{0} ∈B(J), then |b(p_{0}χ_{i}, χ_{j})| ≤∥χ_{i}∥∥χ_{j}∥≤R < 2^{κ−2}; so p = p_{0}.\nStep 2: atoms. Let (q_{a}) be the family of projections that are retained. Begin with the empty\nlist; for each a in turn replace every entry p by those of pq_{a} and p −pq_{a} that are not zero,\nand append q_{a}\n∏\n_{p}(1 −p), with the product over all entries, to the list if it is not zero. By\nProposition 2.3(c) and induction, the list consists of nonzero, pairwise orthogonal elements\nof B(J), and the sums over its subfamilies are 0 and the elements that are obtained by\nproducts and symmetric differences from the q_{a} already treated. The output is the sorted\nlist of the sublattices pJ^{♯}for the entries p of the final list, each given by its HNF basis. By\nProposition 2.3(d) they are pairwise orthogonal unimodular summands. If the output of\nAlgorithm 4.10 generates H, every element of B(J) is a symmetric difference of some of the\nq_{a}, since products of the isometries correspond to symmetric differences; then the final list\nconsists of the atoms.\nStep 3: uniformity. The parameters of Table 5.1 depend on r and R only; G and (χ_{i}) are\nread from the input register. The numbers of executions, samples and list entries are fixed,\nas lists are padded with entries 0, which are not counted as members of the output."
+        ]
+      },
+      "id": "5.2",
+      "op": "replace"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "6.3",
+          "foundations",
+          "metric"
+        ],
+        "proof": [
+          "Use S=s²⟨·,·⟩ and center c/s² for Construction B.1. The S-dual consists of y/s² for y∈Λ*, with the same pairings against each eᵢ. The squared S-distance to c/s² is s⁻²⟨y−c,y−c⟩, so the width-one ideal state in this encoding is the required state.",
+          "On an input coset of Λ in L=(1/M)Λ from B.1, take its fractional-coordinate representative and use circuit 6.3 with error δ=ε²/16 and the supplied short advice. Its output is in L or is ‘none’. By 6.3, for each z in L of b-norm strictly less than 1/2 the probability of returning z on its coset is at least 1−δ. A.5 with base b, λ₀=1, form S and x=2 ln(8/ε) applies by (7.1), since S⁻¹b=s⁻²A. Thus the bad-input mass under the S-width-1/2 Gaussian on L is at most e^(−x), and the unnormalized width-one S-mass of Λ∖{0} is at most 2e^(−x).",
+          "Consequently δ_C≤δ+e^(−x), δ_Λ≤2e^(−x) in B.2. They satisfy its separate bounds, and 2δ_C+3δ_Λ≤ε²/4, giving error at most ε for the state and measurement. B.1 uses the decoder with deferred measurements and its inverse, so no unitary oracle for exact decoding is assumed. Its additional arithmetic, register widths and log M are polynomial in β because the transformed Gram matrix, center pairings and δ have polynomial bit length. Use NOT gates to write the fixed input and undo them afterward. B.1 and decoder uniformity preserve the N(m+1,145m²) poly(β) execution and construction bounds."
+        ]
+      },
+      "id": "7.3",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "7.3",
+          "foundations"
+        ],
+        "proof": [
+          "Proof. Step 1: the algorithm. Let s > 0 be such that s^{2} is the least integer with s^{2} ≥\n100\n_{157}(√m +\n√\n17)^{2}; so s^{2} ≥^{2}\n_{π}(√m +\n√\n17)^{2}. Apply Proposition 7.3 with ⟨·, ·⟩= b, so that\nA = 1 and Λ^{∗}= Λ^{♯}, with this s, the center 0, and (1/8) in place of ε; condition (7.1) holds,\nas 4 ln 64 ≤17.\nTake m blocks of 3⌈log(m/ε)⌉≥3 ln(m/ε) samples.\nA sample y is\nselected if ∥y∥≤s\n√\n2m and y is linearly independent of the samples selected before; both\nconditions are tested in exact arithmetic. If m samples are selected, they are returned;\notherwise the output is ‘failure’. The norm of the set that is returned is at most 6 m, as\n2ms^{2} ≤^{200 m}\n_{157} (√m +\n√\n17)^{2} + 2m ≤36 m^{2}.\nStep 2: the probability. Let y ∼D_{Λ}♯_{,s}. By Lemma A.2(b) for A = 1 and x = 3, ∥y∥^{2} ≥\ns^{2}(√m+\n√\n6)^{2}/(2π) with probability at most e^{−3}; and (√m+\n√\n6)^{2} ≤(1+\n√\n6)^{2}m ≤4πm. By\nLemma A.6(b), y lies in a given proper subspace with probability at most ^{1}\n2\n(1 + ρ_{2/s}(Λ \\ 0)\n);\nand ρ_{2/s}(Λ \\ 0) ≤2 e^{−17/2} < 0.001, by Lemma A.5 with S=(s²/4)b, λ₀=1 by integrality and x=17/2, since √m+√17 ≤ √(2π)s/2.\nHence, as long as fewer than m samples are selected, the next\nsample is selected with probability at least 1 −(1/2) −0.001 −e^{−3} −(1/8) ≥(3/10), conditionally on\nthe preceding samples. If fewer than m samples are selected in total, there is a block that\nbegins with fewer than m selected samples and in which no sample is selected; the existence\nof such a block has probability at most m ( (7/10))^{3 ln(m/ε)} ≤m (m/ε)^{−1.07} ≤ε."
+        ]
+      },
+      "id": "7.4",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "runtime",
+          "7.5",
+          "6.3",
+          "7.3",
+          "5.2",
+          "5.3",
+          "width",
+          "metric"
+        ],
+        "proof": [
+          "Proof of Theorem 1.4. (a) Execute the algorithm of Proposition 7.5 with ε = (1/2) until its\noutput is not ‘failure’; the expected number of executions is at most two.\n(b) Apply the decoder of Proposition 6.3; if it returns z, return t −z, and otherwise\n‘none’.\n(c) Use 7.3 with the rational form S(u,v)=b(u,Σv), center Σ⁻¹c and s=1. The operator A in the metric convention is Σ⁻¹, so Width gives its hypothesis. Under y ↦ Σ⁻¹y the b-dual maps bijectively to the S-dual and the pairings against every eᵢ agree. The S-squared distance from Σ⁻¹c is b(y−c,Σ⁻¹(y−c)), so the Gaussian weights agree. Return the sampler's pairings as the original dual coordinates. Exact rational arithmetic has polynomial bit cost, absorbed by the common resource bound.\n(d) Use Theorem 5.2 for J = Λ and R = 144 m^{2}, with the larger of β and the bit length\nof R in place of β, and Corollary 5.3."
+        ]
+      },
+      "id": "1.4",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "proof": [
+          "From R≥2, λ≥3, r≤2^(λ−3), and R≤2^(λ−2). Hence d=16λ²≥9+4 ln r and 2^(κ−2)≥dR/2>R.",
+          "Minimality of κ gives κ−2≤log(dR)≤λ+2+2log λ≤3λ for λ≥3, so κ≤4λ. Using r+1≤2^(λ−2) gives μ≤2^(2λ−6)+λ+log λ+5≤2^(2λ). Since w≤2^(2λ), we get log N≤1+2λ+6λ²≤7λ². Also 3(ν+r+rν)≤576r²λ², with base-two logarithm at most 10+4λ. Thus log(3(ν+r+rν)e^(−d))≤10+4λ−23λ²≤−8−14λ²≤−2log(16N).",
+          "For (c), λ=O(log(4m)), κ−2≤log(dR)≤2log m+2log log(4m)+O(1), and log w≤2log m+O(1). Their product is at most 4log²m+4log m log log(4m)+O(log(4m)). Since log μ=O(log(4m)), exponentiation gives the stated bound."
+        ]
+      },
+      "id": "5.1",
+      "op": "replace"
+    }
+  ],
+  "title": "Class orbits, preparation trees and Gaussian forms"
 }
