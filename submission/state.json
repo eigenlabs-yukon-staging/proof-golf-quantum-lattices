@@ -1,5 +1,39 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "3.8": {
+      "deps": [
+        "3.4",
+        "3.5",
+        "3.3",
+        "foundations"
+      ],
+      "proof": [
+        "Use A.1 to obtain a basis of J♯ with Gram–Schmidt lengths at most √R. The χᵢ themselves are short enough for Definition 3.4, since s_*²/R = d(r+2d)/3 ≥ 1. Let D be the product of ν copies of D_{J♯,s}. The A.11 preparation with a²=d and accuracy ε/ν per vector is valid since s²=dR and e^(−πd)≤1/(24r). Its tensor product is within ε+5rνe^(−πd) of the square-root state for D.",
+        "Compute the label F(Y) from (3.1) by HNF on each bounded spanning tuple, using a separate invalid label otherwise. From a valid label compute the residue of each yⱼ by multiplying the reduced basis by T. Pair with each χᵢ and take the centered residue modulo 2^κ, which is well-defined since b(J,χᵢ)⊆ℤ. Solve the resulting linear system in yⱼ, since the χᵢ span. Use zero recovery for invalid encodings or solutions outside J♯ or the tuple register range. Subtract this recovered tuple from the input register, reversibly. All computations use polynomial bit complexity by A.9, Lemma 3.3 and the polynomial register bounds in A.11. The output retains the label and has zero tuple on the event E that Y is bounded, spans, and all those pairings have magnitude less than 2^(κ−1).",
+        "The ideal input amplitudes are nonnegative. By (3.1) and 3.5 the ideal output for D conditioned on bounded spanning tuples has normalized label amplitudes with no collisions. The overlap of the actual image of the ideal product state with Θ and a zero tuple is at least D(E)/√D(bounded and spanning) ≥ D(E). Thus the encoding error is at most √(2(1−D(E))).",
+        "A.2(b) and A.3 bound each norm failure by e^(−d), since s²(r+2d)/π ≤ s_*². For rank, A.6 with width s/2 and the A.1 basis bounds the chance of any fixed proper span by ½(1+2.01e^(−πd/4))^r ≤ ¾, since πd/4 ≥ 7+ln r. Partition into r blocks of 4d independent draws. A deficient final rank requires some block to start at deficient rank and never increase it, which has conditional probability at most (¾)^(4d) ≤ e^(−d). For each pairing, A.2(b) on the rank-one operator b(χᵢ,·)χᵢ gives failure at most e^(−d), since its threshold R√d(1+√(2d))/√(2π) is less than dR ≤ 2^(κ−1).",
+        "The union bound gives 1−D(E) ≤ (ν+r+rν)e^(−d). Also 5rνe^(−πd) ≤ (√3−√2)√(rνe^(−d)): after division by √(rνe^(−d)), the left is 10r√d e^(−(π−1/2)d), which is at most 10√d e^(−(π−3/4)d−9/4) by 4ln r≤d−9, and decreases for d≥9 with value below √3−√2 at 9. Adding errors gives the claimed bound. A.11 and reversible polynomial bit arithmetic construct the circuit in poly(β,d,κ,log(1/ε)) steps, taking G and (χᵢ) as data."
+      ],
+      "statement": "Proposition 3.8 (Preparation of the class state). Let the following be given:\n• rational numbers R ≥2 and 0 < ε ≤\n1\n_{2}, and a full-rank set (χ_{i})_{i≤r} in J^{♯}with\n∥χ_{i}∥^{2} ≤R; let G, (χ_{i}), R and ε have at most β bits in total;\n• integers d ≥9 + 4 ln r and κ with\n2^{κ} ≥2dR.\n(3.2)\nPut ν = 4rd, s^{2} = dR and s^{2}\n_{∗}=\n1\n_{3}s^{2}(r + 2d), and let Θ be the class state for these\nparameters. Then there is a unitary circuit that takes G and (χ_{i}) as input (Definition A.8\nand Convention A.9), maps |0⟩to within\n(3 (ν + r + rν) e^{−d})^{1/2} + ε\nof Θ ⊗|0⟩, and can be constructed from r, β, R, d, κ and ε in poly(β, d, κ, log(1/ε)) steps.",
+      "title": "Proposition 3.8 (Preparation of the class state)"
+    },
+    "4.2": null,
+    "4.4": {
+      "deps": [
+        "2.5",
+        "3.1",
+        "4.1",
+        "foundations"
+      ],
+      "proof": [
+        "Write K = HΓᵢ₊₁ and let C = Γᵢ/Γᵢ₊₁ with binary matrix coordinates as in 2.5(c). Each Φⱼ lies in the Γᵢ₊₁-fixed space, which is Γ-invariant by normality. There the central binary group C acts, and the Hadamard steps resolve Φⱼ into components vⱼ,η in its character spaces: vⱼ,η = |C|⁻¹ Σ_z (−1)^(η·z) Δⱼ(2^i z)Φⱼ. Character orthogonality gives orthogonal projectors, which commute with the action of Γ by centrality.",
+        "For g outside HΓᵢ, each component has ⟨vⱼ,η, Δⱼ(g)vⱼ,η⟩ = 0: by the projector identity this is the character average of ⟨Φⱼ, Δⱼ(g ∗ 2^i z)Φⱼ⟩, all zero by hiding K. For g in HΓᵢ write g = k ∗ 2^i z₀ with k in K. Since Φⱼ is fixed by k and k commutes with the projectors, g acts on vⱼ,η by (−1)^(η·z₀).",
+        "In each branch labelled by (ηⱼ), the least binary dependence y exists because w = r²+1. It is computed by expressing the first dependent column in the independent preceding columns, with coefficient 1 on that column and zeros afterward. This is least because any relation with a later highest index has larger binary value. The branch is a tensor product of the vⱼ,ηⱼ, and Δ(g) acts on the nonempty set selected by y. Outside HΓᵢ its overlap with the original branch is zero by the component calculation. Inside HΓᵢ it fixes the branch because the selected characters multiply to 1. The action preserves the orthogonal labels, so the entire unit vector hides HΓᵢ. All steps are coherent, with the linear algebra performed reversibly by Convention A.9."
+      ],
+      "statement": "Proposition 4.4 (Subgroup state conversion; following [II24, Lemma 2]). The state Φ\nobtained in Construction 4.3 hides HΓ_{i} with respect to the representation ∆.",
+      "title": "Construction 4.3 and Proposition 4.4 · subgroup state conversion"
+    }
+  },
+  "depth": 1
 }
