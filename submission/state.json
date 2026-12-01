@@ -1,5 +1,88 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "1.1": {
+      "deps": [
+        "7.5",
+        "5.2",
+        "2.3",
+        "runtime",
+        "notation",
+        "foundations"
+      ],
+      "proof": [
+        "The grid promise gives m mutually orthogonal unit axes whose projections sum to 1; by 2.3 these are all the atoms. Repeat 7.5 on the Gram matrix with ε=1/2 until success, obtaining polynomial-size short advice. Use 5.2 with R=144m² and an input bit bound enlarged to include the advice and R. Repeat until a list of m summands is returned. By 2.3 any such list occupies all m atoms individually, so generators from its HNF bases give orthonormal columns of an integral basis U. The calls are fresh by A.9; the two loops have success probabilities at least 1/2 and 3/4 per call, hence terminate almost surely with bounded expected repetitions. The resource bound follows from the common estimate (runtime), with qubits reused between calls."
+      ],
+      "statement": "Theorem 1.1 (Rotations of Z^{m}). There is a Las Vegas quantum algorithm that, given the\nGram matrix G ∈Z^{m×m}, of at most β bits, of a basis of a lattice isometric to Z^{m}, computes\na matrix U ∈GL_{m}(Z) such that U^{T}GU is the identity matrix. Its expected number of steps\nand its number of qubits are at most T (m, β).",
+      "title": "Theorem 1.1 (Rotations of ℤᵐ)"
+    },
+    "1.4": {
+      "deps": [
+        "runtime",
+        "7.3",
+        "7.1",
+        "width",
+        "metric"
+      ],
+      "proof": [
+        "Use 7.3 for the rational form ⟨u,v⟩=b(u,Σv), center Σ⁻¹c and width 1. This form has A=Σ⁻¹ in the metric convention, so Width is its required bound. The center pairings are b(c,eᵢ) and the transformed data have polynomial bit length by exact rational arithmetic. By 7.1(a) the map y↦Σ⁻¹y transports the desired distribution to the sampler's ideal law and preserves the encoding by pairings. Thus return those integers as the dual coordinates for b. The common resource estimate absorbs the polynomial bit overhead."
+      ],
+      "statement": "Theorem 1.4(c) (Gaussian sampling). Let b be a positive definite integral form on a rank m≥1 lattice Λ, given by its Gram matrix on a basis. Let 0<ε≤1/2 be rational and let the input include a full-rank set (χᵢ) in Λ♯ of b-norm at most 12m. Let Σ be positive definite and b-symmetric with a rational matrix and let c∈Λ_Q. Suppose (Tr Σ⁻¹)^(1/2) + (4 ln(8/ε) ∥Σ⁻¹∥)^(1/2) ≤ (2π)^(1/2) (Width). For inputs of at most β≥2 bits there is a quantum algorithm with at most T(m,β) steps and qubits whose output, encoded by the integers b(y,eᵢ), has statistical distance at most ε from D_{Λ♯,√Σ,c}.",
+      "title": "Theorem 1.4 (Integral lattices)"
+    },
+    "1.5": {
+      "deps": [
+        "1.4",
+        "7.5",
+        "runtime",
+        "width",
+        "foundations",
+        "7.3"
+      ],
+      "proof": [
+        "On the Gram matrix alone run 7.5 with ε=1/2 until success and record its full-rank short set as χ. Its expected trial count is at most two and the advice has poly(β) bits. Given an admissible sampling input, use 1.4(c) with this set and return its dual integer coordinates, of polynomial bit length by 7.3. The bound there holds for each valid set, and fresh randomness and qubits by A.9 give the same bound conditioned on χ and all earlier executions. Polynomial inflation of the input bound and the expected trials for advice are covered by the common resource estimate."
+      ],
+      "statement": "Corollary 1.5 (Gaussian sampler). There are quantum algorithms A_{0} and A_{1} with the\nfollowing properties. Let b be a positive definite integral form on a lattice Λ of rank m ≥1\nwith basis (e_{i}), and let Σ, c and ε be as in Theorem 1.4(c); suppose that (Width) holds.\n(a) Given the Gram matrix of b, of at most β bits, A_{0} computes an advice string χ of\npoly(β) bits. The expected number of steps and the number of qubits are at most\nT (m, β).\n(b) Given the Gram matrix, Σ, c and ε, of at most β bits in total, and the output χ of\nA_{0}, the algorithm A_{1} returns, in at most T (m, β) steps and with at most T (m, β)\nqubits, an element y of Λ^{♯}, represented by the integers b(y, e_{i}), which have poly(β)\nbits. Conditionally on χ and on all previous executions of A_{1}, the distribution of y is\nwithin statistical distance ε of D_{Λ^♯,√Σ,c}.",
+      "title": "Corollary 1.5 (Gaussian sampler)"
+    },
+    "5.2": {
+      "deps": [
+        "2.3",
+        "2.5",
+        "3.8",
+        "4.6",
+        "4.11",
+        "5.1",
+        "foundations"
+      ],
+      "proof": [
+        "Use Prep from 3.8 with error parameter 1/(16N), where the transformed bit bound is polynomial in β. By 5.1(b) the preparation error is at most 1/(8N). The circuits required in 4.6 have Q = poly(β), since κ, d and log N have polynomial bit bounds and the action is modular arithmetic. Thus 4.11 obtains generators of H with probability at least 1−1/16−1/8 > 3/4.",
+        "For each returned matrix class x choose a representative X ∈ n. The integers −b(Xχᵢ,χⱼ) have residues modulo 2^(κ−1) independent of this choice, since b(J,J♯) ⊆ ℤ. Use centered representatives of all these pairings to determine p uniquely by linear algebra, and discard p unless p²=p=p† and pJ♯⊆J. For a genuine class −p₀, the true pairings b(p₀χᵢ,χⱼ) have absolute value at most R < 2^(κ−2) by 5.1(a), so this recovers p₀ exactly.",
+        "The retained projections commute by 2.3(c). Compute their occupied joint eigenspaces by starting with the rational ambient space and successively splitting each current space into its intersections with the next projection's kernel and image, deleting zero spaces. Drop the space with all eigenvalues zero. There are at most r nonzero spaces at each step. Each resulting orthogonal projection is a product of the retained projections or their complements, with at least one retained projection as a factor. Therefore it lies in n and belongs to B(J). Return the corresponding unimodular summands by 2.3(d), taking HNF bases of the projected dual lattice and sorting.",
+        "If the classes generate H, every member of B(J) is a symmetric difference of retained projections, by the reflection correspondence and injectivity in 2.5(d). Thus every projection in B(J) is a union of the computed nonzero label spaces, and the computed projections themselves lie in B(J). They are exactly its atoms. The joint spaces may be computed by stacking kernel constraints from the original retained projections, so rational elimination has polynomial bit cost without iterative growth of equation lengths. Recover each projector from an exact rational basis and its Gram inverse. Pad the lists of at most r entries with blanks and compute all classical operations reversibly by A.9. With parameters fixed by Table 5.1, this gives the required uniform family and size."
+      ],
+      "statement": "Theorem 5.2 (Unimodular summands). Let r ≥1 and β ≥r be integers, and R ≥2 a\nrational number of at most β bits. There is a uniform circuit with parameters r, β and R\n(Definition A.8), of size at most N(r, R) poly(β), with the following properties.\n• Its input, of at most β bits, consists of the Gram matrix of an integral lattice J of\nrank r and a full-rank set (χ_{i}) in J^{♯}with ∥χ_{i}∥^{2} ≤R.\n• Every output is a sorted list of pairwise orthogonal nonzero unimodular summands of\nJ, each given by its HNF basis. With probability at least (3/4) the output is the list of all\nindecomposable unimodular summands.",
+      "title": "Theorem 5.2 (Unimodular summands)"
+    },
+    "5.3": null,
+    "7.4": null,
+    "7.5": {
+      "deps": [
+        "7.3",
+        "7.2",
+        "foundations",
+        "metric"
+      ],
+      "proof": [
+        "Initialize X to the dual of the input basis. Write ℓ for the maximum b-norm in X and ℓ₀ for its initial value. Return X when ℓ ≤ 12m. Otherwise let a = ⌈ℓ²/(144m²)⌉ and use the integral form b′ = ab. Its dual is Λ♯/a, and X/a has b′-norm at most 12m. We build independent vectors of b′-norm at most 6m in this dual as follows.",
+        "Let s² = ⌈(100/157)(√m+√17)²⌉, computable by exact algebraic comparison. Then √m+√17 ≤ √(2π)s/2, and 2ms² ≤ 36m², the latter by dividing by m² and bounding 1/√m by 1. Use 7.3 with both forms b′, center 0 and error 1/8; its width hypothesis follows from 4 ln 64 < 17 and the bound on s. Under the ideal distribution, A.2(b) with x=3 gives probability at most e^(−3) of exceeding s√(2m), since (√m+√6)² ≤ 4πm. By 7.2(b) with width s/2 and x=17/2, the nonzero primal mass ρ_{2/s} is at most 2e^(−17/2). Hence A.6(b) bounds the ideal probability of lying in any proper span by ½+e^(−17/2).",
+        "Select draws of norm at most s√(2m) that increase the current span, by exact arithmetic. Each fresh draw when the span is proper succeeds with conditional probability at least 1−(½+e^(−17/2))−e^(−3)−1/8 ≥ 3/10. For stage error η, use m blocks of 3⌈log₂(m/η)⌉ draws. If rank m is not reached, some block started with deficient rank and made no progress. The union bound is m(7/10)^(3⌈log₂(m/η)⌉) ≤ η, since 3 ln(10/7)>1. Return ‘failure’ on rank deficiency.",
+        "Multiply the selected vectors by a to form the next X. Its maximum b-norm is at most 6m√a ≤ ℓ/√2, using a ≤ 2ℓ²/(144m²) when ℓ>12m. Pick an integer L≥1 with ℓ₀² ≤ 2^L from the bit lengths of the squared norms in the initial basis. Then at most L stages suffice, so take η=ε/L, and sum the conditional stage failure probabilities.",
+        "Exact inversion of the Gram matrix gives initial vectors and L of polynomial bit length, with L itself polynomial in β. At later stages ℓ≤ℓ₀, so the integer dual coordinates b(y,eᵢ) of each retained y are at most ℓ₀∥eᵢ∥ in absolute value, and a, b′, X/a and the sampling data all have polynomial bit length. Here b′(y/a,eᵢ)=b(y,eᵢ), allowing exact rescaling in dual coordinates. Under 7.3 the registers likewise have polynomial bit length for every outcome. The number of stages and fresh samples is polynomial in β; 7.3 bounds the compilation and execution costs, and the number of used qubits is bounded by the circuit size plus polynomial-sized input registers. This gives N(m+1,145m²) poly(β) steps and qubits."
+      ],
+      "statement": "Proposition 7.5 (Short dual vectors). There is a quantum algorithm that, given the Gram\nmatrix of an integral form b on Λ and 0 < ε ≤(1/2), of at most β bits in total, returns, in at\nmost N(m + 1, 145m^{2}) poly(β) steps and with at most N(m + 1, 145m^{2}) poly(β) qubits, a\nfull-rank set in Λ^{♯}of norm at most 12 m, of poly(β) bits, or, with probability at most ε,\n‘failure’.",
+      "title": "Proposition 7.5 (Short dual vectors)"
+    }
+  },
+  "depth": 1
 }
