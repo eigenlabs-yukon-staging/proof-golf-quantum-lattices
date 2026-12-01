@@ -1,4 +1,172 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "3.4",
+          "4.7",
+          "4.1",
+          "3.1",
+          "foundations",
+          "params",
+          "2.4",
+          "J",
+          "notation",
+          "width"
+        ],
+        "proof": [
+          "On J♯/2^κJ, 2X is nilpotent since X maps J♯ into J and preserves J, so 1+2X has a finite-series inverse. The dual basis detects its class, and composition is ∗ by xGy. Reduction respects ∗, with central binary layers since cross terms with Γᵢ gain a factor two.",
+          "If h−1∈4n and y∈J♯ is a shortest moved vector, write hy−y=4v: then ∥v∥≤∥y∥/2 forces hv=v, contradicting b(hy−y,v)=4b(v,v)>0. The inducing isometries are exactly K={h∈O(J):h−1∈2n}, since 2^κJ⊆2J. Binary residue zero gives h−1∈4n, so K maps faithfully to H and H∩Γ₁={0}.",
+          "For h=1+2X in K, h²−1=4(X+X²), so all elements square to one and commute. Simultaneous signs give rank ≤r. Their orthogonal projections (1−h)/2 lie in n, and each unit reflection belongs to K because b(J♯,u)⊆ℤ and u∈J.",
+          "Use the table: λ≥3, r≤2^(λ−3), R≤2^(λ−2), d=16λ². Thus πd/4≥7+ln r and 2^(κ−2)≥dR/2>R.",
+          "Equal-Gram dual bases B,B′ define h∈O(J) sending B to B′. If g sends their reduced labels into agreement with Gram and T fixed, h induces g. At g=0 rigidity makes labels injective and Θ normalized. Thus overlaps require g∈H, and H permutes labels preserving weights.",
+          "Use Table 5.1; ν≥r and s_*≥√R make the class state defined, while κ≥2, e^(−πd)≤1/(24r) and s/2≥√R. A.1 supplies a dual basis with Gram–Schmidt lengths≤√R; A.11 with a²=d prepares the square-root product law 𝒟 within 1/(32N)+5rνe^(−πd), taking tolerance 1/(32Nν) each. Let E be tuples spanning J_Q, bounded by s_*, and having |b(yⱼ,χᵢ)|<2^(κ−1). A.2 at x=d, using χᵢ⊗χᵢ for pairings, bounds each norm and pairing failure by e^(−d): (s²/π)(r+2d)≤s_*² and s√R(1+√(2d))/√(2π)<dR≤2^(κ−1). A.6 gives proper-span probability≤½(1+2.01e^(−πd/4))^r≤3/4. Each block of 4d draws either increases a proper span or fails with probability≤e^(−d); r blocks suffice. Thus 𝒟(E)≥1−A, A=(ν+r+rν)e^(−d).",
+          "On E write Y=B₀M in a dual basis. Row HNF [T|V]=V[M|I] has pivots in M by full rank, so T is unique and Y=(B₀V⁻¹)T. Output the class label F. The reduced basis times T supplies Y modulo 2^κJ, whose centered pairings are exact on E by b(J,χᵢ)⊆ℤ. Invert the full-rank pairing map to erase Y and uncompute work. Off E keep Y with an invalid label.",
+          "For bounded spanning tuples 𝒴 the amplitude √(𝒟(Y)/𝒟(𝒴)) gives cleaned-leaf overlap ≥𝒟(E).",
+          "Use class leaves at level k. For a child Φ hiding K=HΓᵢ₊₁ with i≥1, the translates by L_z=2^iz are orthonormal, since K∩Γᵢ=Γᵢ₊₁ by H∩Γ₁={0}. On the Γᵢ₊₁-fixed space, K fixes this orbit and L_v shifts z by v. For g∉HΓᵢ, the orbit span is orthogonal to its g-translate since all L_z⁻¹∗g∗L_z′ lie outside K.",
+          "At node Uᵢ, use 4.7 on F(z)=L_z in each of w=r²+1 independent children. Each measured η selects its binary character vector on the orbit. Take a nonzero dependence of the η labels by elimination and apply any g only to the selected children. Their characters multiply to one on HΓᵢ and at least one overlap vanishes outside. Thus each conditional branch hides HΓᵢ.",
+          "For ℓ=w^(k−i) leaves there are ≤2ℓ nodes. Action visits each once. During preparation each node is visited under at most k ancestor converters, giving ℓ poly(β) cost by A.9 and the table.",
+          "If the Gram coefficients in 4.7 are 1_{v+v′∈S}, the control register is a uniform mixture of uniform coset states of S. Hadamards give uniform outcomes on S⊥. Take μ draws per batch. If dim S⊥≤r² they miss spanning with probability ≤2^(r²−μ) by the hyperplane union bound.",
+          "With U₁ and F(z)=z, overlaps test sums in H mod 2. Take the sample annihilator basis padded to r. For i=2,…,k let L_z=2^(i−1)z. A correct g≡h∗L_{z_g} mod Γᵢ has unique layer coordinate. On Uᵢ use F(a,z)=gᵃ∗L_z. Overlaps test az_g+z, giving (b·z_g,b) for uniform b. Solve for z_g and multiply by its lift, or set g=0 if ambiguous. On success these preserve basis residues and generate H at k by binary injectivity.",
+          "For A=(ν+r+rν)e^(−d), the table gives κ−2≤log(dR)≤3λ and w,μ≤2^(2λ), as μ≤2^(2λ−6)+λ+log λ+5. Hence log N≤7λ², and ν+r+rν≤192r²λ²≤2^(2+4λ). With e^16>2^23 this gives log(512NA)≤11+4λ−16λ²<0.",
+          "Ideal failure is ≤κ(r+1)2^(r²−μ)≤1/16. There are L≤μw^(k−1)(1+r/(w−1))≤N leaves. Raw errors sum to ≤1/32+5NA≤1/16 since π>1. Cleaned ideal leaf overlap ≥(1−A)^L≥1−LA gives norm error ≤√(2NA)≤1/16. Defer measurements by A.9. A.10(c) bounds the final probability change by 1/8, giving success ≥13/16.",
+          "Write C=Gram(χ). For each class x represented by X∈n, form D from centered residues of −b(Xχⱼ,χᵢ) modulo 2^(κ−1), independent of the representative by b(J,J♯)⊆ℤ. When x=−q is true, D=Cq in advice coordinates by |b(qχⱼ,χᵢ)|≤R<2^(κ−2).",
+          "Split J_Q successively by ker D and ker(D−C), dropping zeros. The children meet trivially since C is invertible. For each final line clear denominators of a primal-coordinate generator and divide the integer gcd. Keep it if its norm is one. Distinct unit lines are orthogonal by integrality and strict Cauchy–Schwarz.",
+          "On success these are joint spaces of the true projections. Every unit reflection belongs to the generated group and acts by a sign on each space. Its single minus line is therefore a joint space, and its unit vector is primitive by integrality.",
+          "At most r branches survive by direct-sum dimension. Bounded tuples, equations and primitive labels have polynomial bit size, so A.9 and the tree bounds give uniform N poly(β) resources.",
+          "At R=145m² and r≤m+1, λ=O(log(4m)), κ−2≤2log m+2log log(4m)+O(1), log w≤2log m+O(1) and log μ=O(log(4m)). Hence log N≤4log²m+4log m log log(4m)+O(log(4m)). Exponentiation absorbs the last term and fixed polynomial overheads in β^C_T since m≤β.",
+          "With advice χᵢ=G⁻¹zᵢ use b-norms to decode t+Λ. Round the coefficients of qt in χ, q=48m², obtaining qt′∈Λ♯ and ∥t−t′∥≤m·12m/(2q)=1/8. Smith form gives K=ker(b(t′,·) mod ℤ)⊆Λ, of index ≤q, and coset representatives x∈t′+Λ⊆K♯. For each x take θ∈[1/2,3/2) congruent to −b(x,x); adjoin e⊥Λ with ∥e∥²=θ. Then J=K+ℤ(x+e) is integral. Its dual contains the independent tuple e/θ, χᵢ+(round(b(χᵢ,x))−b(χᵢ,x))e/θ, by their integral pairings and projection onto Λ. Its squared norms are ≤2,144m²+1/2. Run unit recovery k times per lift. For each sign of each unit generator with e-coordinate one, subtract e and add t−t′; return the resulting point of t+Λ only if its norm is <1/2. A valid z has z⁺=z+t′−t of norm <5/8 in one coset x+K; its squared norm is congruent to b(x,x), so θ=1−∥z⁺∥²∈(39/64,1] and z⁺+e is unit. Failure is ≤4^(−k); uniqueness follows from λ₁(Λ)≥1. Smith representatives are bounded multiples of a cyclic lift. Pad to q cosets at a common poly(β) bit bound; A.9 gives one uniform decoder for superposed inputs, including those of B.1.",
+          "For sampling set S=b(·,Σ·), c_S=Σ⁻¹c. For y∈Λ♯ its S-dual point Σ⁻¹y has label b(y,eᵢ) and squared centered norm b(y−c,Σ⁻¹(y−c)). Use B.1 in S with this decoder at k=⌈log₂(4/ε)⌉. A.5 with λ₀=1,x=2ln(8/ε) applies by Width, giving δ_C≤ε²/16+ε²/64 and δ_Λ≤ε²/32. Both B.2 hypotheses hold and its error is ≤√(ε²/4)+ε/2=ε. B.1 supplies deferred measurements, inversion, polynomial log M and output labels. Thus each sampling call costs N(m+1,145m²) poly(β).",
+          "For advice start at the coordinate unit labels, whose maximum squared norm M in G⁻¹ is ≤2^β by Hadamard on principal minors and det G≥1. While M>144m² take a=⌈M/(144m²)⌉. The same labels are short for aG.",
+          "Sample on aG at Σ=18m I, c=0, ε=1/8. Since (1+√17)²<9π and 4 ln64<17, Width and A.5 for S=(18m/4)ab, x=3, λ₀=1 hold. A.6(b) gives proper-span mass ≤½+e^(−3), and A.3 gives scaled squared-norm tail ≤e^(−3) above 48m² since 18m(m+6)/π<48m².",
+          "Keep independent labels within the cutoff. Each rank increment succeeds conditionally with probability ≥½−2e^(−3)−1/8>1/4, giving ≤4m expected draws per stage. Their original squared norms are ≤48m²a≤2M/3, giving O(β) stages. Each label satisfies |z_j|≤√(M_initial)∥e_j∥, and a has polynomial length. Apply the sampler bound with register reuse."
+        ],
+        "statement": "Fix m≥1 and R=145m². Given an integral rank-r Gram with 1≤r≤m+1 and full-rank dual advice of squared norms ≤R, return unit representatives on distinct lines, complete with probability ≥3/4. For rank m, obtain full-rank short dual labels from the Gram alone, then sample D_{Λ♯,√Σ,c} under Width from such advice to error ε. Advice has squared norms ≤144m² and both outputs have polynomial-bit integer labels. Resources fit T(m,β) at bit bound β≥max(m,2), with expected time for advice and worst-case time otherwise.",
+        "title": "Certified unit axes and Gaussian primitives"
+      },
+      "id": "5.2",
+      "op": "replace"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "width",
+          "foundations",
+          "5.2"
+        ],
+        "proof": [
+          "Use 5.2 for Gram-only advice and label sampling. Fresh registers and randomness by A.9 give error ≤ε conditional on advice and history. Polynomial advice size is absorbed by C_T."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "5.2",
+          "notation",
+          "foundations"
+        ],
+        "proof": [
+          "Use 5.2 advice converted by G⁻¹ and repeat unit recovery until m vectors appear. These are the m grid lines. Their integral columns give UᵀGU=I and det U=±1 since det G=1. Fresh runs need ≤4/3 expected trials, absorbed by C_T with reused qubits."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    }
+  ],
+  "title": "Evaluated decoder bounds with joint class fidelity and label advice"
 }
