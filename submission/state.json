@@ -1,5 +1,84 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "1.1": {
+      "deps": [
+        "1.5",
+        "5.2",
+        "foundations"
+      ],
+      "proof": [
+        "Convert the short labels from 1.5 by G⁻¹. Repeat 5.2 at R=64m² until m axes appear. Their primitive generators form U with UᵀGU=I; det G=1 implies det U=±1. Fresh certified runs succeed with probability ≥3/4, giving almost-sure termination and ≤4/3 expected trials. Use the bound in 5.2, reusing qubits."
+      ],
+      "statement": "Theorem 1.1 (Rotations of Z^{m}). There is a Las Vegas quantum algorithm that, given the\nGram matrix G ∈Z^{m×m}, of at most β bits, of a basis of a lattice isometric to Z^{m}, computes\na matrix U ∈GL_{m}(Z) such that U^{T}GU is the identity matrix. Its expected number of steps\nand its number of qubits are at most T (m, β).",
+      "title": "Theorem 1.1 (Rotations of ℤᵐ)"
+    },
+    "1.4": null,
+    "1.5": {
+      "deps": [
+        "5.2",
+        "width",
+        "foundations"
+      ],
+      "proof": [
+        "Call m independent χᵢ∈Λ♯ of norm ≤8m short advice. Given it, define decoder C on t+Λ. Round the coefficients of qt in χ, q=32m², obtaining qt′∈Λ♯ and ∥t−t′∥≤m·8m/(2q)=1/8. Smith form gives K=ker(b(t′,·) mod ℤ)⊆Λ, of index ≤q, and coset representatives x∈t′+Λ⊆K♯. For each x take θ∈[1/2,3/2) congruent to −b(x,x); adjoin e⊥Λ with ∥e∥²=θ. Then J=K+ℤ(x+e) is integral. Its dual contains the independent tuple e/θ, χᵢ+(round(b(χᵢ,x))−b(χᵢ,x))e/θ, by their integral pairings and projection onto Λ. Its squared norms are ≤2,64m²+1/2. Run 5.2 at R=65m² k times. For each sign of each unit generator with e-coordinate one, subtract e and add t−t′; return only if its norm is <1/2. A valid z has z⁺=z+t′−t of norm <5/8 in one coset x+K; its squared norm is congruent to b(x,x), so θ=1−∥z⁺∥²∈(39/64,1] and z⁺+e is unit. Failure is ≤4^(−k); uniqueness follows from λ₁(Λ)≥1. Smith representatives are bounded multiples of a cyclic lift. Pad to q cosets at a common poly(β) bit bound; A.9 gives one uniform decoder for superposed inputs, including those of B.1.",
+        "Set S=b(·,Σ·). Its dual point Σ⁻¹y has pairings b(y,eᵢ) and squared distance from Σ⁻¹c equal to b(y−c,Σ⁻¹(y−c)). Apply B.1 in S with k=⌈log₂(4/ε)⌉. Width permits A.5 at λ₀=1,x=2ln(8/ε), giving 2δ_C+3δ_Λ≤2·4^(−k)+8e^(−x)≤ε²/4. Both B.2 caps follow, and its error is ≤ε. B.1 uses C° and (C°)⁻¹, costing N(m+1,65m²) poly(β) with polynomial bit lengths.",
+        "Store dual vectors as integer labels z=Gχ. Start with coordinate unit labels and M=max zᵀG⁻¹z. While M>64m², put a=⌈M/(64m²)⌉; the same labels are short for aG. Sample at Σ=8mI,c=0,ε=1/8, retaining independent labels of scaled squared norm ≤16m². Width follows from (1+√(4ln64))²<16π. The inequality (1+√6)²<4π permits A.2 and A.5 (S=2mab) at x=3; with A.6(b), the tail and proper-span masses are ≤e^(−3) and ≤1/2+e^(−3). Each rank increment thus has conditional probability >1/4. The new M≤16m²a≤M/2, so O(bitlength(M_initial)) stages suffice, with ≤4m expected draws each. Retained labels satisfy |zⱼ|≤√M_initial∥eⱼ∥, hence have polynomial length.",
+        "A₀ returns the final labels; A₁ converts by G⁻¹ and samples. A.9 gives the conditional law for every advice and history. Use the bound in 5.2 with qubit reuse: expected advice time, worst-case sampling time and peak qubits are ≤T."
+      ],
+      "statement": "Corollary 1.5 (Gaussian sampler). There are quantum algorithms A_{0} and A_{1} with the\nfollowing properties. Let b be a positive definite integral form on a lattice Λ of rank m ≥1\nwith basis (e_{i}), and let Σ, c and ε be as in Theorem 1.4(c); suppose that (Width) holds.\n(a) Given the Gram matrix of b, of at most β bits, A_{0} computes an advice string χ of\npoly(β) bits. The expected number of steps and the number of qubits are at most\nT (m, β).\n(b) Given the Gram matrix, Σ, c and ε, of at most β bits in total, and the output χ of\nA_{0}, the algorithm A_{1} returns, in at most T (m, β) steps and with at most T (m, β)\nqubits, an element y of Λ^{♯}, represented by the integers b(y, e_{i}), which have poly(β)\nbits. Conditionally on χ and on all previous executions of A_{1}, the distribution of y is\nwithin statistical distance ε of D_{Λ^♯,√Σ,c}.",
+      "title": "Corollary 1.5 (Gaussian sampler)"
+    },
+    "2.1": null,
+    "2.3": null,
+    "2.5": null,
+    "3.3": null,
+    "3.5": null,
+    "3.8": null,
+    "4.11": null,
+    "4.2": null,
+    "4.4": null,
+    "4.6": null,
+    "4.8": null,
+    "4.9": null,
+    "5.1": null,
+    "5.2": {
+      "deps": [
+        "J",
+        "2.2",
+        "2.4",
+        "3.1",
+        "3.4",
+        "4.1",
+        "4.7",
+        "params",
+        "notation",
+        "foundations"
+      ],
+      "proof": [
+        "Put K={h∈O(J):(h−1)J♯⊆2J}. If h−1∈4n and y∈J♯ is shortest moved, hy−y=4v gives 0<∥v∥≤∥y∥/2, so hv=v, contradicting b(hy−y,v)=4∥v∥². For h=1+2X∈K, h²−1=4(X+X²)∈4n, hence h²=1. Thus p↦1−2p bijects B(J) with K; the converse preserves J♯, hence J. K is elementary abelian, its orthogonal projections commute, and every unit reflection 1−2b(·,u)u belongs to K.",
+        "Composition in dual-to-primal matrices is xGy. On J♯/2^κJ, finite geometric inversion gives precisely Γ of 2.4, with faithful matrix residues modulo 2^(κ−1). Cross terms vanish modulo 2^(i+1), making Γᵢ/Γᵢ₊₁ central binary of dimension r². K maps to H, with H∩Γ₁={0} by rigidity.",
+        "For a spanning tuple Y=EM, row HNF M=UT computes F(Y)=([EU],Gram(EU),T). Equal-Gram dual bases give a unique lattice isometry h. If g translates one label to another, h induces g, so h∈K; at g=0 rigidity gives h=1. Consequently labels are injective, translations outside H have disjoint supports, and H fixes the normalized class state Θ by permuting equally weighted labels.",
+        "Use Table 5.1 and A=(ν+r+rν)e^(−d). Its λ≥3, d=16λ² ensure κ≥2, ν≥r, s_*≥√R, 2^(κ−2)>R, e^(−πd)≤1/(24r), and s/2≥√R. A.1 gives a dual basis with Gram–Schmidt lengths ≤√R. For independent width-s Gaussians let E impose spanning, norms ≤s_* and |b(yⱼ,χᵢ)|<2^(κ−1). A.2 bounds each norm or pairing failure by e^(−d), since (s²/π)(r+2d)≤s_*² and s√R(1+√(2d))/√(2π)<dR≤2^(κ−1). A.6 bounds proper-span mass by ½(1+2.01e^(−πd/4))^r≤3/4; r blocks of 4d draws fail to span with probability ≤r e^(−d). Thus D(E)≥1−A.",
+        "Compute F on E and mark other branches invalid. The label determines Y modulo 2^κJ, whose centered pairings with χᵢ recover Y on E; invert the full-rank pairing map to erase Y and uncompute work. Invalid branches retain Y. If 𝒴 denotes bounded spanning tuples, overlap with clean Θ is at least D(E)/√D(𝒴)≥1−A. The table gives κ−2≤3λ, w,μ≤2^(2λ), log N≤7λ² and A≤2^(2+4λ)e^(−16λ²), hence 512NA≤1. For L≤N leaves, A.11 at tolerance 1/(32Nν) per draw contributes at most 1/32+5NA≤1/16; joint cleanup overlap ≥(1−A)^L≥1−NA contributes norm error ≤√(2NA)≤1/16.",
+        "For a finite group G, a state Φ hiding B yields Ψ=|G|^(−1/2)Σ_g|g⟩Δ(g)Φ, whose first-register density is Ξ_(G,B)=|G|^(−1)Σ_(g∈G,b∈B)|g⟩⟨gb|. Conversely any purification of Ξ hides B under R(a)|g⟩=|ga⁻¹⟩, since Tr(ΞR(a))=1_B(a). Imran–Ivanyos, Zero sum subsequences and hidden subgroups, arXiv:2304.08376v1, Lemma 2, p.12 converts n+1 purifications of Ξ_(G,B) into one of Ξ_(G/L,BL/L) for central L≅F₂^n in poly(log|G|) time; its required zero sum is binary elimination. For G=Γ/Γᵢ₊₁ and L=Γᵢ/Γᵢ₊₁, n=r²; pullback gives Uᵢ hiding HΓᵢ from w^(k−i) leaves, k=κ−1. Quotient matrix residues modulo 2^i give polynomial translations. Conversion leaves purifier junk untouched.",
+        "For a map F on binary controls with overlap relation F(v)⁻¹F(v′)∈HΓᵢ iff v+v′∈S, Hadamards sample uniformly from S⊥, by the coset-state density. When dim S⊥≤r², μ samples miss spanning with probability ≤2^(r²−μ). Use U₁ and F(z)=z to find H modulo two. Lift all current generators gⱼ simultaneously: on a correct prefix in HΓᵢ₋₁, write their central layer coordinates as columns of B. With Uᵢ and F(a,z)=(∏ⱼgⱼ^aⱼ)·2^(i−1)z, overlaps test Ba+z, so samples are (Bᵀb,b), uniform b. Solve all columns and multiply gⱼ by their layer corrections; unless uniquely solvable reset to zero. Induction through i=2,…,k recovers H. There are k batches and ≤r² generators.",
+        "These batches use L=μΣ_(i=1)^k w^(k−i)≤2μw^(k−1)=N leaves; prepare all before adaptive measurements. Ideal failure is ≤κ2^(r²−μ)≤1/16. Defer measurements by A.9; the joint norm error above changes event probabilities by ≤1/8 through A.10(c). Thus success exceeds 3/4. Conversion has fewer than 2L nodes and polynomial work per node, so costs N poly(β).",
+        "Put C=Gram(χ). Each returned class X yields D from centered residues of −b(Xχⱼ,χᵢ) modulo 2^(κ−1), independent of representatives. For a true projection p, D=Cp in χ-coordinates, since |b(pχⱼ,χᵢ)|≤R<2^(κ−2). Split current rational spaces by ker D and ker(D−C), dropping zeros; the children meet trivially because C is invertible, so at most r branches survive. In each final line compute the primitive generator of J on that line and retain exactly norm-one vectors. Distinct unit lines are orthogonal by integrality and strict Cauchy–Schwarz. On generator success these are joint eigenspaces; every unit reflection is a product of the generating reflections, so its one-dimensional minus space is a joint space and is retained.",
+        "Bounded tuples, residues, stacked rational systems and primitive integral coordinates have polynomial bit lengths. Put each primitive line generator in HNF, sort and pad; A.9 supplies uniform reversible arithmetic. For r≤m+1 and R≤145m², table monotonicity and λ=O(log(4m)) give κ−2≤2log m+2log log(4m)+O(1), log w≤2log m+O(1), log μ=O(log(4m)). Hence log N≤4log²m+4log m log log(4m)+O(log(4m)); all fixed polynomial factors are absorbed by β^C_T."
+      ],
+      "statement": "Given an integral rank-r Gram matrix and full-rank χᵢ∈J♯ with ∥χᵢ∥²≤R, where R≥2 and all input data have at most β bits, a uniform circuit of size N(r,R) poly(β) always returns orthogonal unit axes in HNF, complete with probability ≥3/4. For r≤m+1, R≤145m² and β≥max(m,2), this size is at most T(m,β).",
+      "title": "Unit axes through purified quotient states"
+    },
+    "5.3": null,
+    "6.1": null,
+    "6.3": null,
+    "7.1": null,
+    "7.2": null,
+    "7.3": null,
+    "7.4": null,
+    "7.5": null,
+    "runtime": null
+  },
+  "depth": 1
 }
