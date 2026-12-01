@@ -1,4 +1,157 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "J",
+          "2.2",
+          "2.4",
+          "3.1",
+          "3.4",
+          "4.1",
+          "4.7",
+          "params",
+          "notation",
+          "foundations"
+        ],
+        "proof": [
+          "Put K={h∈O(J):(h−1)J♯⊆2J}. If h−1∈4n and h≠1, a shortest moved y∈J♯ gives hy−y=4v with 0<∥v∥≤∥y∥/2, so hv=v, contradicting b(hy−y,v)=4∥v∥². For h=1+2X∈K, h²−1=4(X+X²)∈4n, so h²=1. Thus p↦1−2p bijects B(J) with K: involutive isometries yield self-adjoint p=(1−h)/2∈B(J), while 1−2p is involutive and preserves J♯, hence J. K is elementary abelian of rank ≤r by simultaneous sign diagonalization, projections commute, and unit u∈J gives p_u=b(·,u)u∈B(J).",
+          "In dual-to-primal bases composition is xGy. On J♯/2^κJ, 1+2X has finite geometric inverse Σ_(t<κ)(−2X)^t and kernel x≡0 mod 2^(κ−1), giving Γ of 2.4. Cross terms with 2^iz vanish mod 2^(i+1), so Γᵢ/Γᵢ₊₁≅F₂^(r×r) is central binary. K maps onto H, and H∩Γ₁={0} by rigidity. For a spanning tuple Y=EM in fixed dual basis E, row HNF uniquely gives M=UT (U∈GL_r(ℤ)), hence B_Y=EU, Y=B_YT and F(Y) of 3.4 in polynomial time. Equal-Gram dual bases differ by a unique h∈O(J); if g∈Γ translates F(Y) to F(Y′), then h induces g on J♯/2^κJ, so h−1∈2n (since 2^κJ⊆2J), hence h∈K and g∈H (at g=0 rigidity gives h=1, hence injectivity). Since H preserves norms and permutes labels, Θ hides H.",
+          "In Table 5.1, R≥2 gives λ≥3, r≤2^(λ−3), R≤2^(λ−2), d=16λ², κ≥6, ν≥r, s_*≥√R, 2^(κ−2)≥dR/2>R, e^(−πd)≤1/(24r), s/2≥√R and πd/4≥7+ln r. Also κ−2≤log(dR)≤3λ and w,μ≤2^(2λ) (as μ≤2^(2λ−6)+λ+log λ+5), so log N≤7λ². Put A=(ν+r+rν)e^(−d)≤192r²λ²e^(−16λ²)≤2^(2+4λ)e^(−16λ²); since e^16>2^23 and 11+4λ<16λ², we get 512NA≤1. A.1 supplies a dual basis with Gram–Schmidt lengths ≤√R; A.11 with a²=d and tolerance 1/(32Nν) prepares ν independent width-s Gaussians within 1/(32N)+5rνe^(−πd). Let E impose spanning, ∥yⱼ∥≤s_*, and |b(yⱼ,χᵢ)|<2^(κ−1). A.2(b),A.3 at x=d bound each norm and pairing failure by e^(−d), since (s²/π)(r+2d)≤s_*² and s√R(1+√(2d))/√(2π)<dR≤2^(κ−1). A.6 at width s/2≥√R bounds proper-span mass by ½(1+2.01e^(−πd/4))^r≤3/4; each block of 4d draws fails to grow a proper span with probability ≤(3/4)^(4d)≤e^(−d), so r blocks fail with probability ≤r e^(−d). Thus D(E)≥1−A.",
+          "Compute F only on E, marking invalid branches separately. A valid label gives yⱼ mod 2^κJ; since b(2^κJ,χᵢ)⊆2^κℤ and |b(yⱼ,χᵢ)|<2^(κ−1), centered reduction mod 2^κ recovers b(yⱼ,χᵢ) exactly. Invert this full-rank pairing map to subtract Y and uncompute work; invalid branches keep Y. With 𝒴 the bounded spanning tuples, overlap with clean Θ is ≥D(E)/√D(𝒴)≥1−A.",
+          "To convert w=r²+1 states Φ hiding HΓᵢ₊₁ into one hiding HΓᵢ (1≤i<k=κ−1), Fourier-decompose each over Γᵢ/Γᵢ₊₁ via Hadamards, controlled Δ(2^iz) and Hadamards, giving Σ_η|η⟩|Φ_η⟩ with |Φ_η⟩=2^(−r²)Σ_z(−1)^(η·z)Δ(2^iz)Φ. Store a canonical nonzero y∈F₂^w with Σ yⱼηⱼ=0 by elimination, and let Δ′(g) fix (η,y) while acting on y-selected factors. For g=h·2^iv∈HΓᵢ, centrality on the Γᵢ₊₁-fixed space makes h∈HΓᵢ₊₁ fix each |Φ_ηⱼ⟩ while 2^iv gives (−1)^(ηⱼ·v), product 1. For g∉HΓᵢ, every selected overlap vanishes termwise since (2^iz)⁻¹g(2^iz′)∉HΓᵢ₊₁ by normality of Γᵢ. Orthogonal (η,y) branches stay fixed, so the state hides HΓᵢ. A w-ary tree of depth k−i prepares Uᵢ from w^(k−i) leaves; each action visits each tree node at most once and preparation visits it under ≤k ancestor converters.",
+          "In 4.7 on n bits, if F(v)⁻¹F(v′)∈HΓᵢ iff v+v′∈S, outcome probability is 2^(−n)Σ_(z∈S)(−1)^(o·z), uniform on S⊥; when dim S⊥≤r², μ samples miss spanning with probability ≤2^(r²−μ) by union over hyperplanes. First use U₁ and F(z)=z to recover H mod 2, picking up to r basis lifts gⱼ padded with 0 (reset all to 0 if dim>r). For i=2,…,k, use Uᵢ and F(a,z)=(∏ⱼgⱼ^aⱼ)·2^(i−1)z on F₂^r×F₂^(r×r). On a correct prefix in HΓᵢ₋₁, write gⱼ≡hⱼ·2^(i−1)zⱼ mod Γᵢ and put B=(z₁,…,z_r). Since H is abelian of exponent 2, Γᵢ₋₁/Γᵢ is central binary, and (HΓᵢ)∩Γᵢ₋₁=Γᵢ (from H∩Γ₁={0}), overlaps test B(a+a′)+z+z′=0, giving samples (Bᵀb,b) with uniform b and dim S⊥=r². Solve for B and replace gⱼ by gⱼ·2^(i−1)zⱼ (or reset all to 0 if not uniquely solvable). Induction recovers generators of H in k batches, with ideal error ≤k·2^(r²−μ)≤1/16.",
+          "Prepare all L=μΣ_(i=1)^k w^(k−i)≤2μw^(k−1)=N leaves before adaptive sampling, deferring measurements by A.8,A.9. Raw A.11 tensor error is ≤L(1/(32N)+5rνe^(−πd))≤1/32+5NA≤1/16, and joint cleanup overlap ≥(1−A)^L≥1−NA gives norm error ≤√(2NA)≤1/16. By unitarity and A.10(c), failure increases by ≤1/8, so generator success exceeds 3/4.",
+          "Put C=Gram(χ). For each returned x represented by X∈n, form D from centered residues of −b(Xχⱼ,χᵢ) mod 2^(κ−1) (representative-independent as b(J,J♯)⊆ℤ). For true x=−p, |b(pχⱼ,χᵢ)|≤R<2^(κ−2), so D=Cp in χ-coordinates. Starting from J_Q, split each subspace V into nonzero V∩ker D and V∩ker(D−C) via stacked linear systems; invertibility of C makes children meet trivially, so ≤r subspaces survive. On each final line W, compute the primitive generator u of J∩W by integer kernel and keep its HNF line iff ∥u∥=1. Distinct unit lines are orthogonal by integrality and strict Cauchy–Schwarz. On generator success, every unit reflection 1−2p_u∈K is a product of the generating reflections, so acts by one sign on each joint eigenspace, forcing Q u to be a final line; integrality makes u primitive, so its axis is retained. Sort and pad; all data have poly(β) bits, so A.9 gives uniform size N(r,R) poly(β). By table monotonicity at r=m+1, R=145m², λ=O(log(4m)), κ−2≤2log m+2log log(4m)+O(1), log w≤2log m+O(1), log μ=O(log(4m)), so log N≤4log²m+4log m log log(4m)+O(log(4m)); since m≤β, N(r,R)P(β)≤T(m,β) for large C_T."
+        ],
+        "statement": "For integers β≥r≥1 and rational R≥2, given an integral rank-r Gram matrix and full-rank χᵢ∈J♯ with ∥χᵢ∥²≤R (all data ≤β bits), a uniform circuit of size N(r,R) poly(β) always returns a sorted list of pairwise orthogonal unit-generated rank-one sublattices of J in HNF, complete with probability ≥3/4. For m≥1, r≤m+1, R≤145m² and β≥max(m,2), any fixed polynomial P satisfies N(r,R)P(β)≤T(m,β) for sufficiently large C_T.",
+        "title": "Unit axes from simultaneous lifting"
+      },
+      "id": "5.2",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "5.2",
+          "width",
+          "foundations"
+        ],
+        "proof": [
+          "Call m independent χᵢ∈Λ♯ of norm ≤8m short advice. Given it, define decoder C on t+Λ as follows. Round the coefficients of qt in χ, q=32m², obtaining qt′∈Λ♯ and ∥t−t′∥≤m·8m/(2q)=1/8. Smith form gives K=ker(b(t′,·) mod ℤ)⊆Λ of index ≤q and cyclic-lift coset representatives x∈t′+Λ⊆K♯. For each x take θ∈[1/2,3/2) congruent to −b(x,x) mod ℤ; adjoin e⊥Λ with ∥e∥²=θ. Then J=K+ℤ(x+e) is integral of rank m+1. Its dual contains independent e/θ and χᵢ+(round(b(χᵢ,x))−b(χᵢ,x))e/θ (integral pairings, independent by projection onto Λ), of squared norms ≤2 and ≤64m²+1/2≤65m². Run 5.2 at R=65m² k times. For each sign of each unit generator with e-coordinate 1, subtract e and add t−t′; return it only if its b-norm is <1/2, else return none. A valid z (∥z∥<1/2) has z⁺=z+t′−t of norm <5/8 in one coset x+K; ∥z⁺∥²≡b(x,x) mod ℤ, so θ=1−∥z⁺∥²∈(39/64,1] and z⁺+e∈J is unit. Failure is ≤4^(−k); uniqueness follows from λ₁(Λ)≥1. Pad to q cosets at a common poly(β) bit bound; A.9 gives one uniform decoder for superposed inputs, including B.1.",
+          "For sampling set S=b(·,Σ·), c_S=Σ⁻¹c. The S-dual is Σ⁻¹Λ♯, with S(Σ⁻¹y,eᵢ)=b(y,eᵢ) and S(Σ⁻¹(y−c),Σ⁻¹(y−c))=b(y−c,Σ⁻¹(y−c)). Apply B.1 in S with C at k=⌈log₂(4/ε)⌉. Width permits A.5 at λ₀=1, x=2ln(8/ε), giving δ_C≤4^(−k)+e^(−x)≤5ε²/64≤1/2 and δ_Λ≤2e^(−x)=ε²/32≤1/3; B.2 then bounds error by √(2δ_C+3δ_Λ)+ε/2≤√(ε²/4)+ε/2=ε. B.1 uses C°, (C°)⁻¹, polynomial log M and output labels, costing N(m+1,65m²) poly(β).",
+          "Represent dual vectors by integer labels v=(b(y,eⱼ))ⱼ, starting from coordinate unit labels (dual basis e*_i) with M=max vᵢᵀG⁻¹vᵢ. While M>64m², set a=⌈M/(64m²)⌉≥2 and b′=ab; the same labels represent y/a∈Λ^(♯,b′) with b′-squared-norm ≤64m². Sample for b′ at Σ=8mI, c=0, ε=1/8, retaining independent draws of b′-squared-norm ≤16m². Width holds since (1+√(4ln64))²<16π. The inequality (1+√6)²<4π permits both A.2(b) (mass above 16m² is ≤e^(−3)) and A.5 with S=2mb′ at x=3 (with A.6(b), proper-span mass is ≤1/2+e^(−3)). Conditional acceptance is ≥1−1/2−2e^(−3)−1/8>1/4, taking ≤4m expected draws per stage. Returning to b, the new M≤16m²a<M/4+16m²<M/2, so O(bitlength(M_init)) stages terminate almost surely. Retained labels satisfy |vⱼ|≤√M_init∥eⱼ∥, hence have poly(β) bits. A₀ takes G alone and returns the final labels; A₁ converts by G⁻¹ and samples, with pointwise-in-advice error ε holding conditionally on χ and prior calls by A.9. Apply 5.2's bound with qubit reuse: expected advice time, worst-case sampling time and peak qubits are ≤T(m,β)."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "1.5",
+          "5.2",
+          "foundations"
+        ],
+        "proof": [
+          "Run A₀ of 1.5 on G and convert its short labels by G⁻¹. Repeat 5.2 at R=64m² until m unit axes appear. Their primitive generators form integral U with UᵀGU=I, hence det U=±1 since det G=1. Certified outputs and fresh success probability ≥3/4 (A.9) give almost-sure termination and ≤4/3 expected trials. Apply 5.2's bound, reusing qubits."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    }
+  ],
+  "title": "Self-contained simultaneous lifting and compact unit-axis proof"
 }
