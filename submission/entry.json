@@ -1,4 +1,145 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "fields": {
+        "deps": [
+          "1.5",
+          "foundations"
+        ],
+        "proof": [
+          "Via 1.5 collect m certified axes, a basis, in ≤4096/4095 expected trials."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    },
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "J",
+          "2.4",
+          "3.1",
+          "3.4",
+          "4.1",
+          "4.7",
+          "params",
+          "foundations",
+          "notation",
+          "width"
+        ],
+        "proof": [
+          "For r=m,m+1 take spanning dual ξ, squares≤R. K={h∈O(J):h−1∈2n} contains unit reflections. Shortest moved dual y for h∈1+4n gives shorter fixed v=(hy−y)/4, contradicting b(hy−y,v)>0. Thus H₀=image K meets Γ₁ trivially. For Y’s row HNF T set B=Y_P T_P⁻¹ on pivots P (3.4). Matching labels lift by Gram to K. Rigidity gives injectivity. K preserves weights, so Θ hides H₀.",
+          "Use Table 5.1 at R/2, R=max(8,1+maxᵢ∥χᵢ∥²), h=3λ. Scan d=16,20,…,4λ², with powers 4ᵃ=t≤d/16 and s²=dR/(4t). Take least κ with 3t·2^(2κ)≥dR²(1+2d), μ=r(r+1)/2+h+⌈log(4k)⌉, N=μ∑_{j<k}w^j, B=2^(2h+3)N, ν=r+⌈log(4B)⌉, A=(r+1)ν2^(−d)+1/(2B). Minimize Nν subject to BA≤1, 6rν≤2^⌊d/(4t)⌋ and 25r²Nν≤2^(2(⌊d/t⌋−h−3)). The pair (4λ²,1) passes.",
+          "A.1 gives GS≤√R≤s/2. A.11 (a²=d/(4t),ε′=2^(−h−3)/⌈√(Nν)⌉) gives forest error≤2^(−h−2). A.3 gives e^(−d) tails at s_*,2^(κ−1). A.2(a),A.6(a) give binary rank loss≤1/(2B) via ρ_(2/s)(J)^ν≤2. E₀ denotes passes. Label passes in ξ-pairings, subtract centered BT-pairings. Δ fixes flags.",
+          "Set U_k=Θ. For 1≤i<k let K′=H₀Γᵢ₊₁,L_z=2^iz. By 2.4 distinct L_zK′ shift by v on K′L_v, disjoint outside H₀Γᵢ. 4.7 gives uniform η and phase (−1)^(η·v). For Uᵢ act only on a nonempty zero-sum subset of w labels, hiding H₀Γᵢ.",
+          "Joint signs give rank≤r, x=xᵀ. Sample U₁ on upper triangle. Reject rank>r, else pad. At i≥2 kick back b·zⱼ on one preceding-character state. Solve and lift symmetric errors if spanning, else empty. Batch failure≤2^(−h)/(4k).",
+          "Overlap D(E₀)/√D(𝒴)≥1−A and A.9–A.10(c) give failure≤2^(−h).",
+          "Center lift-independent D=(b(Xξⱼ,ξᵢ)) mod 2^(κ−1), exact by |Dᵢⱼ|≤R<2^(κ−2) on K. Split by ker D,ker(D+C), C=Gram(ξ), a direct sum. Keep primitive units on lines. On success joint signs isolate every unit minus line.",
+          "N≤2μ(dR)^(log w)≤m^(4log m+4log log(4m))poly(m) since d=O(log²(4m)),w=O(m²). Visiting selected nodes once costs N poly(β)≤T. Reuse qubits. Set u=m/2+6.",
+          "A.1 dual basis ω rounds qt to qt′, q=⌈√(9∑∥ω̃ᵢ∥²/4)⌉, shift≤1/3. Split t′+Λ by K=ker b(t′,·) mod ℤ. Lift x+K of norm fraction f<3/4 to J=K+ℤ(x+e), e⊥Λ of square θ=1−f. Dual advice e/θ,χᵢ−cᵢe/θ with centered cᵢ=b(χᵢ,x) mod 1 fits R. Strict answers lift. Translate and test signed e-coordinate-one units at norm<1/2, unique by integrality. Pad to q Smith slots. ℓ repeats miss≤2^(−hℓ).",
+          "S=b(·,Σ·), Σ⁻¹(y,c) keeps labels/exponent. Least ℓ with A′=ε²/8+2^(1−hℓ)<ε². Width+A.5 give 2δ_C+3δ_Λ≤A′. B.1–B.2 at ε−A′/ε,A.9 give conditional ε.",
+          "Dual basis squares≤2u²·2^L fix least L≥0. Descend j=L,…,0 while squares>u², short in b′=2^jb. At s²=2u,c=0,ε=1/16, (√m+√6)²≤3u<πu yields Width, A.5 for s²b′/4 and A.2(b) u²-tail at x=3. A.6(b) and TV give rank growth>1/3. In ≤3m expected draws original squares≤2u²·2^(j−1). Inversion bounds L and bits."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "id": "5.2",
+      "op": "remove"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    }
+  ],
+  "title": "Optimize class-state preparation over every allowed precision and width"
 }
