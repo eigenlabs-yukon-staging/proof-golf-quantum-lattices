@@ -1,5 +1,70 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "1.1": {
+      "deps": [
+        "1.5",
+        "foundations"
+      ],
+      "proof": [
+        "With 1.5 advice repeat unit trials until one gives m lines. Grid axes give unimodular orthonormal columns. Geometric retries with reused qubits fit T."
+      ],
+      "statement": "Theorem 1.1 (Rotations of Z^{m}). There is a Las Vegas quantum algorithm that, given the\nGram matrix G ∈Z^{m×m}, of at most β bits, of a basis of a lattice isometric to Z^{m}, computes\na matrix U ∈GL_{m}(Z) such that U^{T}GU is the identity matrix. Its expected number of steps\nand its number of qubits are at most T (m, β).",
+      "title": "Theorem 1.1 (Rotations of ℤᵐ)"
+    },
+    "1.4": null,
+    "1.5": {
+      "deps": [
+        "J",
+        "2.4",
+        "3.1",
+        "4.1",
+        "4.7",
+        "params",
+        "foundations",
+        "notation",
+        "width"
+      ],
+      "proof": [
+        "For r=m,m+1 take full-rank dual ξ, squares≤R. Γ acts faithfully by 1+2X, layers central. K={h∈O(J):h−1∈2n} has unit reflections. If 0≠h−1∈4n, shortest moved dual y gives shorter fixed v=(hy−y)/4 with b(hy−y,v)>0, impossible. Hence H₀=image K meets Γ₁ trivially. For tuples generating J♯ with norms≤s_* use labels (Y mod 2^κJ,Gram Y) and normalized Gaussian amplitudes. Equal Gram gives an isometry of J♯. A matching residue forces its action; rigidity gives injectivity. K preserves weights, so Θ hides H₀.",
+        "R=max(8,2+maxᵢ∥χᵢ∥²). Use Table 5.1 at R/2, with s²=dR/4, μ=r(r+1)/2+⌈log(16k)⌉, N=μ∑_{j<k}w^j. Set B=r(2β′+d), ν=6(r+B+d), for bit bound β′ on unit data and R. Scan d=256,260,… until 64NA≤1, 6r≤2^(d/4), A=((r+1)ν+1)2^(−d). Log(Nrν)=O(λ log(dR)+log(β′+1)) gives d=O(λ²+log(β′+1)).",
+        "A.1 gives Gram–Schmidt lengths≤√R. In a mod-p hyperplane condition fix the suffix above its first nonzero coefficient. A.2(a),A.6(a) put the prefix Gaussian mass between 31/32 and 33/32 times its integral. The shifted Gaussian has σ=s/∥ẽᵢ∥≥8, denominator≥31σ/32 and one residue mass≤1+σ/p by integration. Thus each hyperplane has mass≤660/961<3/4. The rank potential 2^(r−rank)−1 contracts in mean by 7/8, giving loss≤2^(−B−d) per prime. For bounded tuples Hadamard gives maximal minors≤2^B. Smith failure therefore has a witness prime≤2^B (use 2 if no rational span). Union gives loss≤2^(−d) apart from norm tails.",
+        "A.11 at a²=d/4, tolerance 1/(256⌈√(Nν)⌉), gives raw tensor error≤1/128. A.3 gives e^(−d) tails at s_*,2^(κ−1) by π>3. On bounded Smith passes subtract centered residue pairings from the tuple register. Let E₀ be bounded Smith passes with zero residual and 𝒴 all bounded Smith passes. Flag others, fixed by Δ.",
+        "Set U_k=Θ. For 1≤i<k let K′=H₀Γᵢ₊₁,L_z=2^iz. Distinct L_zK′ shift by v on K′L_v, disjoint outside H₀Γᵢ. 4.7 gives uniform η and phase (−1)^(η·v). For Uᵢ act only on a nonempty zero-sum subset of w labels, hiding H₀Γᵢ.",
+        "Joint signs give rank≤r, x=xᵀ. Sample U₁ on upper triangle. Reject rank>r, else pad. At i≥2 kick back b·zⱼ on one preceding-character state. Solve and lift symmetric errors if spanning, else empty. Batch failure≤1/(16k).",
+        "Clean overlap D(E₀)/√D(𝒴)≥1−A gives tensor error≤1/√32. A.9–A.10(c) give failure<1/4. Actions visit selected nodes once. Set u=min(2m,(m+4+⌈4√m⌉)/3).",
+        "Center lift-independent D=(b(Xξⱼ,ξᵢ)) mod 2^(κ−1), exact by |Dᵢⱼ|≤R<2^(κ−2) on K. Split by ker D,ker(D+C), C=Gram(ξ), a direct sum. Keep primitive units on lines. On success joint signs isolate every unit minus line.",
+        "w=O(m²) gives N≤2μ(dR)^(log w). For d=O(λ²), the tree bound is m^(4log m+4log log(4m))poly(m). The extra (1+log(β′+1)/λ²)^(log w) is poly(β′) by ln(1+t)≤t. Thus N poly(β) fits T for expected A₀ and worst A₁, reusing qubits.",
+        "Fix q=⌈√(4∑ᵢ∥χ̃ᵢ∥²/3)⌉ from advice. Round qt by nearest planes to qt′∈Λ♯, so ∥t−t′∥²≤3/16. Split t′+Λ by K=ker b(t′,·) mod ℤ. For fraction f<7/8 on x+K add e⊥Λ of square θ=1−f. Integral J=K+ℤ(x+e) has dual advice e/θ,χᵢ−cᵢe/θ within R for centered cᵢ=b(χᵢ,x) mod 1. Strict answers shift to square f and lift. Translate signed e-coordinate-one units back and test norm<1/2. ℓ runs miss≤4^(−ℓ), unique by integrality. Pad to q Smith slots.",
+        "Use S=b(·,Σ·), center Σ⁻¹c. Its dual Σ⁻¹Λ♯ has labels b(y,eᵢ) and square b(y−c,Σ⁻¹(y−c)). Set η=ε²/64, ℓ=⌈log(4/ε)⌉. Width gives A.5 at x=ln(1/η), hence (δ_Λ,δ_C)≤(2η,5η). B.1–B.2 give ε and A.9 gives conditional accuracy.",
+        "Dual basis squares≤2u²·2^L fix least L≥0. Descend j=L,…,0 while squares>u², short in b′=2^jb. At s²=2u,c=0,ε=1/16, (√m+2)²<πu yields Width, A.5 for s²b′/4 and A.2(b) u²-tail at x=2. A.6(b) and TV give rank growth>1/6. In ≤6m expected draws original squares≤2u²·2^(j−1). Inversion bounds L and bits."
+      ],
+      "statement": "Corollary 1.5 (Gaussian sampler). There are quantum algorithms A_{0} and A_{1} with the\nfollowing properties. Let b be a positive definite integral form on a lattice Λ of rank m ≥1\nwith basis (e_{i}), and let Σ, c and ε be as in Theorem 1.4(c); suppose that (Width) holds.\n(a) Given the Gram matrix of b, of at most β bits, A_{0} computes an advice string χ of\npoly(β) bits. The expected number of steps and the number of qubits are at most\nT (m, β).\n(b) Given the Gram matrix, Σ, c and ε, of at most β bits in total, and the output χ of\nA_{0}, the algorithm A_{1} returns, in at most T (m, β) steps and with at most T (m, β)\nqubits, an element y of Λ^{♯}, represented by the integers b(y, e_{i}), which have poly(β)\nbits. Conditionally on χ and on all previous executions of A_{1}, the distribution of y is\nwithin statistical distance ε of D_{Λ^♯,√Σ,c}.",
+      "title": "Corollary 1.5 (Gaussian sampler)"
+    },
+    "2.1": null,
+    "2.3": null,
+    "2.5": null,
+    "3.3": null,
+    "3.5": null,
+    "3.8": null,
+    "4.11": null,
+    "4.2": null,
+    "4.4": null,
+    "4.6": null,
+    "4.8": null,
+    "4.9": null,
+    "5.1": null,
+    "5.2": null,
+    "5.3": null,
+    "6.1": null,
+    "6.3": null,
+    "7.1": null,
+    "7.2": null,
+    "7.3": null,
+    "7.4": null,
+    "7.5": null,
+    "runtime": null
+  },
+  "depth": 1
 }
