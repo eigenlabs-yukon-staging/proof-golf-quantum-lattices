@@ -1,5 +1,74 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "1.1": {
+      "deps": [
+        "1.5",
+        "foundations"
+      ],
+      "proof": [
+        "Use the advice and unit routine of 1.5. Accumulate unit representatives up to sign until m appear. They exhaust the promised grid axes, giving unimodular orthonormal columns. Fresh success probability ≥3/4 gives almost-sure stopping in ≤4/3 expected trials. List work and qubit reuse fit T."
+      ],
+      "statement": "Theorem 1.1 (Rotations of Z^{m}). There is a Las Vegas quantum algorithm that, given the\nGram matrix G ∈Z^{m×m}, of at most β bits, of a basis of a lattice isometric to Z^{m}, computes\na matrix U ∈GL_{m}(Z) such that U^{T}GU is the identity matrix. Its expected number of steps\nand its number of qubits are at most T (m, β).",
+      "title": "Theorem 1.1 (Rotations of ℤᵐ)"
+    },
+    "1.4": null,
+    "1.5": {
+      "deps": [
+        "J",
+        "2.4",
+        "3.1",
+        "3.4",
+        "4.1",
+        "4.7",
+        "params",
+        "foundations",
+        "notation",
+        "width"
+      ],
+      "proof": [
+        "Use integral rank r∈{m,m+1} and full-rank dual advice squares≤R=145m². The maps 1+2X mod 2^κJ realize Γ by nilpotent inversion, composition xGy and dual basis residues. Cross terms give central layers. Set K={h∈O(J):h−1∈2n}.",
+        "For h−1∈4n, a shortest moved dual y gives a shorter fixed v=(hy−y)/4, contrary to b(hy−y,v)>0. Thus K embeds in additive mod-2 residues. Its Γ-image H₀ meets Γ₁ trivially. Unit reflections lie in K by dual integrality.",
+        "For spanning Y=EM obtain row HNF T; its pivot minor solves UT=M for unimodular U. Use B=EU in 3.4. A match for g gives the equal-Gram isometry hB=B′ inducing g, hence h∈K. At g=0 rigidity gives injectivity and normalization. K permutes labels preserving Gram and T, so Θ hides H₀.",
+        "Use Table 5.1 with d=c_dλ², ν=4(d+r), μ=r²+⌈log(16k)⌉ and N=μ∑_{0≤j<k}w^j. Then 2^(κ−2)>R and log(Nrν)=O(λ²+λ log c_d), so A=(ν+1+rν)e^(−d) has 512NA≤1 for large fixed integer c_d.",
+        "The widths give min(s_*,s/2)≥√R and e^(−πd)≤1/(24r). A.1 gives Gram–Schmidt lengths≤√R. A.11 at a²=d and tolerance 1/(32Nν) gives ν-product error ≤1/(32N)+5A≤1/(16N). Let E₀ require binary span in J♯/2J♯, norms≤s_* and pairings |b(yⱼ,χᵢ)|<2^(κ−1). At x=d, A.3 gives tails ≤e^(−d) since s²(r+2d)/π≤s_*² and s²R(1+2d)/π<(dR)²≤2^(2κ−2). By A.2(a) residue mass≤ 2^(−r)ρ_(2/s)(J)≤3·2^(−r−1) by A.6(a) for large c_d. Hyperplane union gives rank failure≤ 2^r(3/4)^ν≤e^(−d). Thus D(E₀)≥1−A.",
+        "Reencode Y by its independent χ-pairings. On E₀ compute the label and subtract the centered pairings of its reduced basis times T, exact by b(J,χᵢ)⊆ℤ; uncompute work. Otherwise keep Y with an invalid flag fixed by Δ.",
+        "At k=κ−1 use Θ. For 1≤i<k set K=H₀Γᵢ₊₁ and L_z=2^iz. The L_zK are distinct by H₀∩Γ₁={0}; centrality gives gL_zK=L_(z+v)K on K∗L_v, and disjoint translates outside H₀Γᵢ. For a child hiding K, 3.1 and 4.7 therefore give uniform η with eigenvalue (−1)^(η·v) on K∗L_v and overlap zero outside H₀Γᵢ. Select a nonempty zero sum among w labels by elimination. Action on only selected children makes the product overlap 1_{H₀Γᵢ} for Uᵢ.",
+        "Use μ draws per level. For U₁, F(z)=z has coset Gram and gives uniform annihilator samples; pad the inferred residue basis to r². For i≥2 sample Uᵢ’s preceding-layer character b. On a correct prefix each gⱼ has phase bit b·zⱼ for its layer error zⱼ, read by Hadamard kickback on the same state. Return empty on nonspanning b samples; else solve zⱼ and lift, reaching H₀ at k. Hyperplanes give batch failure≤1/(16k).",
+        "Prepare all N leaves. For bounded spanning event 𝒴, cleaned ideal leaf overlap with Θ⊗|0〉 is D(E₀)/√D(𝒴)≥1−A, so product norm loss≤√(2NA)≤1/16. Raw loss≤1/16. Defer by A.9. A.10(c) transfers ideal failure≤1/16 to ≤3/16. One traversal per action, r² reads and ≤k ancestors give size N poly(β).",
+        "Center D=(b(Xχⱼ,χᵢ)) mod 2^(κ−1), lift-independent by integrality and exact for contracting X=(h−1)/2. Split by ker D and ker(D+C), C=Gram(χ). Invertible C gives ≤r disjoint spaces. Stop splitting at lines, normalize for rational norms and keep vectors in J. On success each unit reflection acts by generator signs, so its single minus line appears. A.9 covers these exact tests.",
+        "Here d=O(log²(4m)) and w=O(m²), so N≤2μ(dR)^(log w)≤m^(4log m+4log log(4m))poly(m). Absorb poly(β) since m≤β.",
+        "Round qt in advice χ (norms≤12m), q=18m², so qt′∈Λ♯ and ∥t−t′∥≤1/3. Split t′+Λ by K=ker b(t′,·) mod ℤ in Λ. In x+K the squared-norm residue f={b(x,x)} is constant. Keep f<25/36. With e orthogonal of square θ=1−f, J=K+ℤ(x+e) is integral. Center b(χᵢ,x) mod 1 to cᵢ. Dual vectors e/θ, χᵢ−cᵢe/θ are independent and have norm squares≤145m² since θ>1/4. A strict answer shifts to z′ of square<25/36, hence f=∥z′∥² and z′+e is unit. Run unit recovery k times per lift. Signed v with e-coordinate 1 gives v−e∈x+K; translate back and require norm<1/2. Failure ≤4^(−k) and uniqueness by λ₁(Λ)≥1. Smith form and ≤q padded cosets yield a uniform polynomial-bit decoder by A.9.",
+        "Use S=b(·,Σ·) and center Σ⁻¹c. Its dual Σ⁻¹Λ♯ has labels b(y,eᵢ) and centered square b(y−c,Σ⁻¹(y−c)) at Σ⁻¹y. Set η=ε²/64 and least k with 4^(−k)≤4η. Width gives A.5 at x=ln(1/η), λ₀=1, hence δ_Λ≤2η and δ_C≤η+4^(−k). B.1 with this decoder gives B.2 error ≤4√η+ε/2=ε.",
+        "Start with dual basis labels. While max square M>144m² use short labels in b′=ab, a=⌈M/(144m²)⌉. At s²=6m,c=0,ε=1/16 Width holds since (1+√(4ln128))²<12π. For S=(s²/4)b′, (√m+2)²<3πm gives A.5 at x=2; A.6(b) gives span mass≤1/2+e^(−2). Differentiate A.2(c) for mean square≤ms²/(2π)<m², so cutoff 6m² loses≤1/6. Keep independent draws under cutoff, giving rank increments with probability>1/8 after TV loss. After ≤8m expected draws, M′≤6m²a≤M/12. Gram inversion bounds log M₀ and labels |zᵢ|≤√M₀∥eᵢ∥.",
+        "A₀ returns labels in expected T time. A₁ takes worst-case T and is accurate conditional on valid advice and history by A.9. Reuse qubits within T."
+      ],
+      "statement": "Corollary 1.5 (Gaussian sampler). There are quantum algorithms A_{0} and A_{1} with the\nfollowing properties. Let b be a positive definite integral form on a lattice Λ of rank m ≥1\nwith basis (e_{i}), and let Σ, c and ε be as in Theorem 1.4(c); suppose that (Width) holds.\n(a) Given the Gram matrix of b, of at most β bits, A_{0} computes an advice string χ of\npoly(β) bits. The expected number of steps and the number of qubits are at most\nT (m, β).\n(b) Given the Gram matrix, Σ, c and ε, of at most β bits in total, and the output χ of\nA_{0}, the algorithm A_{1} returns, in at most T (m, β) steps and with at most T (m, β)\nqubits, an element y of Λ^{♯}, represented by the integers b(y, e_{i}), which have poly(β)\nbits. Conditionally on χ and on all previous executions of A_{1}, the distribution of y is\nwithin statistical distance ε of D_{Λ^♯,√Σ,c}.",
+      "title": "Corollary 1.5 (Gaussian sampler)"
+    },
+    "2.1": null,
+    "2.3": null,
+    "2.5": null,
+    "3.3": null,
+    "3.5": null,
+    "3.8": null,
+    "4.11": null,
+    "4.2": null,
+    "4.4": null,
+    "4.6": null,
+    "4.8": null,
+    "4.9": null,
+    "5.1": null,
+    "5.2": null,
+    "5.3": null,
+    "6.1": null,
+    "6.3": null,
+    "7.1": null,
+    "7.2": null,
+    "7.3": null,
+    "7.4": null,
+    "7.5": null,
+    "runtime": null
+  },
+  "depth": 1
 }
