@@ -1,4 +1,147 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "fields": {
+        "deps": [
+          "1.5",
+          "foundations"
+        ],
+        "proof": [
+          "Repeat 1.5 unit runs (success≥3/4) on its advice until m unit lines appear: the grid axes, an orthonormal basis giving U. Las Vegas; steps, qubits≤T."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    },
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "J",
+          "2.4",
+          "3.1",
+          "3.4",
+          "4.1",
+          "4.7",
+          "params",
+          "foundations",
+          "notation",
+          "width"
+        ],
+        "proof": [
+          "For integral rank r∈{m,m+1}, take full-rank dual advice squares≤R=11m². The action 1+2X realizes Γ on J♯/2^κJ by nilpotent inversion; cross terms give central layers. Put K={h∈O(J):h−1∈2n}, containing unit reflections by dual integrality. For h−1∈4n a shortest moved dual y gives shorter fixed v=(hy−y)/4, contradicting b(hy−y,v)>0. Thus the image H₀ meets Γ₁ trivially.",
+          "For spanning Y=EM in a dual basis, row HNF M=UT gives U by pivots. Label B=EU by 3.4. A g-match gives equal-Gram hB=B′ in K inducing g. Identity rigidity gives injectivity. K preserves weights, so Θ hides H₀.",
+          "Table 5.1 with 4.1's μ, d=c_dλ², ν=r+d+1, N=μ∑_{j<k}w^j gives 2^(κ−2)>R and log(Nrν)=O(λ²+λ log c_d); A=(ν+1+rν)2^(−d) has 512NA≤1 for large c_d∈ℤ.",
+          "A.1 gives dual Gram–Schmidt lengths≤√R≤s/2. A.11 at a²=d, e^(−πd)≤1/(24r), tolerance 1/(32⌈√(Nν)⌉) gives raw error≤1/(16√(Nν)). By π>3, A.3 gives e^(−d) tails at s_*,2^(κ−1). A.2(a) bounds binary hyperplane mass≤ρ_(2/s)(J)/2. A.6(a) and 512NA≤1 give ρ_(2/s)(J)^ν≤2, so rank failure≤2^(−d) and D(E₀)≥1−A.",
+          "Append labels to χ-pairings for binary spans of norms≤s_*. Subtract centered pairings of reduced B times T, exact within 2^(κ−1) by b(J,χ)⊆ℤ. Flag invalid or nonzero-work branches, fixed by Δ. E₀ is the clean event.",
+          "Set U_k=Θ. For 1≤i<k let K=H₀Γᵢ₊₁ and L_z=2^iz. The L_zK are distinct since H₀∩Γ₁={0}. Centrality gives gL_zK=L_(z+v)K on KL_v and disjoint translates outside H₀Γᵢ. By 3.1 and 4.7 each child gives uniform η with phase (−1)^(η·v) on KL_v and overlap zero outside. Eliminate to find a nonempty zero-sum subset of w labels. Acting only on its children makes Uᵢ hide H₀Γᵢ.",
+          "Use μ draws per level. For U₁, F(z)=z has coset Gram and gives uniform annihilator samples; pad the inferred residue basis to r². For i≥2 sample Uᵢ’s preceding-layer character b. On a correct prefix each gⱼ has phase bit b·zⱼ for its layer error zⱼ, read by Hadamard kickback on the same state. Return empty on nonspanning b samples; else solve zⱼ and lift, reaching H₀ at k. Hyperplanes give batch failure≤1/(16k).",
+          "Tensor overlaps bound raw and cleanup errors by 1/16 each, using leaf overlap D(E₀)/√D(𝒴)≥1−A for bounded spans 𝒴. A.9–A.10(c) give total failure≤3/16. Single-pass actions, r² reads and ≤k ancestors cost N poly(β).",
+          "Center D=(b(Xχⱼ,χᵢ)) mod 2^(κ−1), lift-independent by integrality and exact for contracting X=(h−1)/2. Split by ker D and ker(D+C), C=Gram(χ). Invertible C gives ≤r disjoint spaces. Stop splitting at lines, normalize for rational norms and keep vectors in J. On success each unit reflection acts by generator signs, so its single minus line appears. A.9 covers these exact tests.",
+          "d=O(log²(4m)), w=O(m²) give N≤2μ(dR)^(log w)≤m^(4log m+4log log(4m))poly(m). As m≤β, A₀ expected and A₁ worst-case costs fit T, reusing qubits.",
+          "Round qt in χ (squares≤9m²) by nearest planes, q=⌈4m√m⌉, so qt′∈Λ♯ and ∥t−t′∥≤3/8. Split t′+Λ by K=ker b(t′,·) mod ℤ. For norm-square fraction f<49/64 on x+K, adjoin orthogonal e of square θ=1−f, forming integral J=K+ℤ(x+e). Independent dual e/θ and χᵢ−cᵢe/θ fit R since θ>15/64 and cᵢ=b(χᵢ,x) mod 1 is centered. Every strict answer shifts to square f and lifts to a unit. In k trials translate signed e-coordinate-one units back, testing norm<1/2. Failure≤4^(−k); unique by λ₁(Λ)≥1. Pad Smith cosets to q for A.9.",
+          "Use S=b(·,Σ·), center Σ⁻¹c. Its dual Σ⁻¹Λ♯ has label b(y,eᵢ), square b(y−c,Σ⁻¹(y−c)). Set η=ε²/64 and least k with 4^(−k)≤4η. Width gives A.5 at λ₀=1,x=ln(1/η), so (δ_Λ,δ_C)≤(2η,5η). B.1–B.2 give error≤ε.",
+          "Start at dual basis labels, short if m=1. While max square M>9m², a=⌈M/(9m²)⌉ makes them short for b′=ab. At s²=3m+2,c=0,ε=1/16, m≥2 gives Width and A.5 at (s²/4)b′,x=2 by π>3. A.6(b) gives span mass≤1/2+e^(−2). A.3 bounds the B=s²(m+4)/3 tail by e^(−2). TV loss leaves rank growth>1/6. In ≤6m expected draws M′≤aB≤8M/9. Inversion bounds log M₀ and |zᵢ|≤√M₀∥eᵢ∥. A.9 gives conditional accuracy for valid advice and history."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "id": "5.2",
+      "op": "remove"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    }
+  ],
+  "title": "Table μ, short 9m² advice and compact preparation, with the general layer lift"
 }
