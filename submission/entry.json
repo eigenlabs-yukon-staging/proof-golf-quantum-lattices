@@ -1,4 +1,147 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "fields": {
+        "deps": [
+          "1.5",
+          "foundations"
+        ],
+        "proof": [
+          "Use 1.5 advice and repeat unit runs until one yields m distinct unit lines. They exhaust the promised grid axes, giving unimodular orthonormal columns. Fresh success≥3/4 gives Las Vegas, expected T and qubit reuse."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    },
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "J",
+          "2.4",
+          "3.1",
+          "3.4",
+          "4.1",
+          "4.7",
+          "params",
+          "foundations",
+          "notation",
+          "width"
+        ],
+        "proof": [
+          "For r∈{m,m+1} set u=min(2m,(m+4+⌈4√m⌉)/3). Use full-rank dual ξ of squares≤R. Γ acts faithfully by 1+2X mod 2^κJ with central layers. K={h∈O(J):h−1∈2n} includes unit reflections. If 0≠h−1∈4n, shortest moved dual y gives shorter fixed v=(hy−y)/4, contrary to b(hy−y,v)>0. Its image H₀ meets Γ₁ trivially.",
+          "For spanning Y=EM in a dual basis, row HNF M=UT gives U by pivots. Label B=EU by 3.4. A g-match gives equal-Gram hB=B′ in K inducing g. Identity rigidity gives injectivity. K preserves weights, so Θ hides H₀.",
+          "R=max(8,2+maxᵢ∥χᵢ∥²). Use Table 5.1 at R/2 with s²=dR/4, ν=r+d+1, μ=r(r+1)/2+⌈log(16k)⌉, N=μ∑_{0≤j<k}w^j. Scan d=16,20,… until 64NA≤1 and 6rν≤2^(d/4), where A=(ν+1+rν)2^(−d). Then d=O(λ²) by log(Nrν)=O(λ log(dR)).",
+          "A.1 gives Gram–Schmidt lengths≤√R≤s/2. A.11 with a²=d/4, tolerance 1/(256⌈√(Nν)⌉), gives raw tensor error≤1/128 as Nν≥400. By π>3, A.3 gives e^(−d) tails at s_*,2^(κ−1). A.2(a) gives binary hyperplane mass≤ρ_(2/s)(J)/2. A.6(a) gives ρ_(2/s)(J)^ν≤2, so rank failure≤2^(−d) and D(E₀)≥1−A.",
+          "In ξ-pairings append labels on bounded binary spans. Subtract centered reduced BT-pairings. Integrality clears E₀. Flag all other branches, fixed by Δ.",
+          "Set U_k=Θ. For 1≤i<k take K′=H₀Γᵢ₊₁,L_z=2^iz. The distinct cosets L_zK′ shift by v on K′L_v by centrality, and disjointly outside H₀Γᵢ. By 4.7 each child gives uniform η with phase (−1)^(η·v) and zero overlap outside. Eliminate for a nonempty zero sum among w labels. Acting only there makes Uᵢ hide H₀Γᵢ.",
+          "Joint signs give rank K≤r, and x is symmetric as b(Xeⱼ*,eᵢ*)=xᵢⱼ. Sample U₁ on upper-triangle coordinates. Return empty if inferred rank>r, else pad to r. At Uᵢ read all symmetric errors by kickback on one uniform preceding-character state. Solve on symmetric space or return empty without span. Lifts reach H₀ at k. Batch failure≤1/(16k) by hyperplanes.",
+          "Clean overlap D(E₀)/√D(𝒴)≥1−A gives tensor error≤1/√32. A.9–A.10(c) give failure<1/4. Actions visit selected nodes once.",
+          "Center lift-independent D=(b(Xξⱼ,ξᵢ)) mod 2^(κ−1), exact by |Dᵢⱼ|≤R<2^(κ−2) on K. Split by ker D,ker(D+C), C=Gram(ξ), a direct sum. Keep primitive units on lines. On success joint signs isolate every unit minus line.",
+          "d=O(log²(4m)), w=O(m²) give N≤2μ(dR)^(log w)≤m^(4log m+4log log(4m))poly(m). Since m≤β, N poly(β) fits T for expected A₀ and worst A₁. Reuse qubits.",
+          "Fix q=⌈√(4∑ᵢ∥χ̃ᵢ∥²/3)⌉ from advice. Round qt by nearest planes to qt′∈Λ♯, so ∥t−t′∥²≤3/16. Split t′+Λ by K=ker b(t′,·) mod ℤ. For fraction f<7/8 on x+K add e⊥Λ of square θ=1−f. Integral J=K+ℤ(x+e) has dual advice e/θ,χᵢ−cᵢe/θ within R for centered cᵢ=b(χᵢ,x) mod 1. Strict answers shift to square f and lift. Translate signed e-coordinate-one units back and test norm<1/2. ℓ runs miss≤4^(−ℓ), unique by integrality. Pad to q Smith slots.",
+          "Use S=b(·,Σ·), center Σ⁻¹c. Its dual Σ⁻¹Λ♯ has labels b(y,eᵢ) and square b(y−c,Σ⁻¹(y−c)). Set η=ε²/64, ℓ=⌈log(4/ε)⌉. Width gives A.5 at x=ln(1/η), hence (δ_Λ,δ_C)≤(2η,5η). B.1–B.2 give ε and A.9 gives conditional accuracy.",
+          "Use least L≥0 with dual basis squares≤2u²·2^L (L=0 at m=1). For j=L,…,1 labels are short in b′=2^jb. With s²=2u,c=0,ε=1/16, (√m+2)²<πu gives Width and A.5 at (s²/4)b′,x=2, and A.2(b) tail≤e^(−2) above u². A.6(b) gives span mass≤1/2+e^(−2). After TV, rank grows with probability>1/6. In ≤6m expected draws original squares≤2u²·2^(j−1). Inversion bounds L and bits."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "id": "5.2",
+      "op": "remove"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    }
+  ],
+  "title": "Read primitive unit vectors from the joint kernel lines"
 }
