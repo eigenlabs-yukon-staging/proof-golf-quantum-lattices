@@ -1,4 +1,147 @@
 {
-  "edits": [],
-  "title": "Reference proof of Theorem 1.1 and Corollary 1.5"
+  "edits": [
+    {
+      "fields": {
+        "deps": [
+          "1.5",
+          "foundations"
+        ],
+        "proof": [
+          "Use 1.5 advice and repeat unit runs until one yields m distinct unit lines. They exhaust the promised grid axes, giving unimodular orthonormal columns. Fresh success≥3/4 gives Las Vegas, expected T and qubit reuse."
+        ]
+      },
+      "id": "1.1",
+      "op": "replace"
+    },
+    {
+      "id": "1.4",
+      "op": "remove"
+    },
+    {
+      "fields": {
+        "deps": [
+          "J",
+          "2.4",
+          "3.1",
+          "3.4",
+          "4.1",
+          "4.7",
+          "params",
+          "foundations",
+          "notation",
+          "width"
+        ],
+        "proof": [
+          "For r∈{m,m+1} put u=min(2m,(m+4+⌈4√m⌉)/3), R=2u²+2. Use full-rank dual advice squares≤R. The faithful Γ-action 1+2X mod 2^κJ has central layers by xGy. Let K={h∈O(J):h−1∈2n}, containing unit reflections by integrality. For h−1∈4n a shortest moved dual y gives shorter fixed v=(hy−y)/4, contradicting b(hy−y,v)>0. The image H₀ thus meets Γ₁ trivially.",
+          "For spanning Y=EM in a dual basis, row HNF M=UT gives U by pivots. Label B=EU by 3.4. A g-match gives equal-Gram hB=B′ in K inducing g. Identity rigidity gives injectivity. K preserves weights, so Θ hides H₀.",
+          "Use Table 5.1 with d=c_dλ², ν=r+d+1, μ=r(r+1)/2+⌈log(16k)⌉ and N=μ∑_{0≤j<k}w^j. Then 2^(κ−2)>R and log(Nrν)=O(λ²+λ log c_d), so A=(ν+1+rν)2^(−d) has 512NA≤1 for large fixed integer c_d.",
+          "A.1 gives dual Gram–Schmidt lengths≤√R≤s/2. A.11 at a²=d with tolerance 1/(32⌈√(Nν)⌉) gives raw error≤1/(16√(Nν)). By π>3, A.3 gives e^(−d) tails at s_*,2^(κ−1). A.2(a) bounds binary hyperplane mass≤ρ_(2/s)(J)/2. A.6(a) gives ρ_(2/s)(J)^ν≤2, so rank failure≤2^(−d) and D(E₀)≥1−A.",
+          "Append labels to χ-pairings for binary spans of norms≤s_*. Subtract centered pairings of reduced B times T, exact within 2^(κ−1) by b(J,χ)⊆ℤ. Flag invalid or nonzero-work branches, fixed by Δ. E₀ is the clean event.",
+          "Set U_k=Θ. For 1≤i<k let K=H₀Γᵢ₊₁ and L_z=2^iz. The L_zK are distinct since H₀∩Γ₁={0}. Centrality gives gL_zK=L_(z+v)K on KL_v and disjoint translates outside H₀Γᵢ. By 3.1 and 4.7 each child gives uniform η with phase (−1)^(η·v) on KL_v and overlap zero outside. Eliminate to find a nonempty zero-sum subset of w labels. Acting only on its children makes Uᵢ hide H₀Γᵢ.",
+          "Joint signs give rank K≤r, and x is symmetric as b(Xeⱼ*,eᵢ*)=xᵢⱼ. Sample U₁ on upper-triangle coordinates. Return empty if inferred rank>r, else pad to r. At Uᵢ read all symmetric errors by kickback on one uniform preceding-character state. Solve on symmetric space or return empty without span. Lifts reach H₀ at k. Batch failure≤1/(16k) by hyperplanes.",
+          "Tensor overlaps bound raw and cleanup errors by 1/16 each, using leaf overlap D(E₀)/√D(𝒴)≥1−A for bounded spans 𝒴. A.9–A.10(c) give total failure≤3/16. Single-pass actions, r reads and ≤k ancestors cost N poly(β).",
+          "Center lift-independent D=(b(Xχⱼ,χᵢ)) mod 2^(κ−1), exact since true ∥X∥≤1. Split by ker D and ker(D+C), C=Gram(χ) invertible, giving a direct sum. Freeze lines, normalize when rational and retain vectors in J. On success the generators give every unit reflection, so each minus line occurs.",
+          "d=O(log²(4m)), w=O(m²) give N≤2μ(dR)^(log w)≤m^(4log m+4log log(4m))poly(m). As m≤β, A₀ expected and A₁ worst-case costs fit T, reusing qubits.",
+          "Round qt in χ (squares≤2u²) by nearest planes, q=⌈√(11mu²/4)⌉. Then qt′∈Λ♯ and ∥t−t′∥<3/7. Split t′+Λ by K=ker b(t′,·) mod ℤ. For norm-square fraction f<169/196 on x+K, adjoin orthogonal e of square θ=1−f, forming integral J=K+ℤ(x+e). Independent dual e/θ and χᵢ−cᵢe/θ fit R since θ>27/196 and cᵢ=b(χᵢ,x) mod 1 is centered. Every strict answer shifts to square f and lifts to a unit. In k trials translate signed e-coordinate-one units back, testing norm<1/2. Failure≤4^(−k), unique by integrality. Pad Smith cosets to q.",
+          "Use S=b(·,Σ·), center Σ⁻¹c. Its dual Σ⁻¹Λ♯ has labels b(y,eᵢ) and square b(y−c,Σ⁻¹(y−c)). Set η=ε²/64, 4^(−k)≤4η. Width gives A.5 at x=ln(1/η), hence (δ_Λ,δ_C)≤(2η,5η). B.1–B.2 give ε and A.9 gives conditional accuracy.",
+          "Use least L≥0 with dual basis squares≤2u²·2^L (L=0 at m=1). For j=L,…,1 labels are short in b′=2^jb. With s²=2u,c=0,ε=1/16, (√m+2)²<πu gives Width and A.5 at (s²/4)b′,x=2, and A.2(b) tail≤e^(−2) above u². A.6(b) gives span mass≤1/2+e^(−2). After TV, rank grows with probability>1/6. In ≤6m expected draws original squares≤2u²·2^(j−1). Inversion bounds L and bits."
+        ]
+      },
+      "id": "1.5",
+      "op": "replace"
+    },
+    {
+      "id": "2.1",
+      "op": "remove"
+    },
+    {
+      "id": "2.3",
+      "op": "remove"
+    },
+    {
+      "id": "2.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.5",
+      "op": "remove"
+    },
+    {
+      "id": "3.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.11",
+      "op": "remove"
+    },
+    {
+      "id": "4.2",
+      "op": "remove"
+    },
+    {
+      "id": "4.4",
+      "op": "remove"
+    },
+    {
+      "id": "4.6",
+      "op": "remove"
+    },
+    {
+      "id": "4.8",
+      "op": "remove"
+    },
+    {
+      "id": "4.9",
+      "op": "remove"
+    },
+    {
+      "id": "5.1",
+      "op": "remove"
+    },
+    {
+      "id": "5.2",
+      "op": "remove"
+    },
+    {
+      "id": "5.3",
+      "op": "remove"
+    },
+    {
+      "id": "6.1",
+      "op": "remove"
+    },
+    {
+      "id": "6.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.1",
+      "op": "remove"
+    },
+    {
+      "id": "7.2",
+      "op": "remove"
+    },
+    {
+      "id": "7.3",
+      "op": "remove"
+    },
+    {
+      "id": "7.4",
+      "op": "remove"
+    },
+    {
+      "id": "7.5",
+      "op": "remove"
+    },
+    {
+      "id": "runtime",
+      "op": "remove"
+    },
+    {
+      "id": "3.3",
+      "op": "remove"
+    }
+  ],
+  "title": "Use the Hermite labels and a common Gaussian radius in the joint proof"
 }
