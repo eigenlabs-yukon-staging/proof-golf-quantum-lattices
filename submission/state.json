@@ -1,5 +1,70 @@
 {
   "course": "92c68e482de9f09bc3c1b8c2f14f8ed3e8f336436f6e282a459c6aafa376f232",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "1.1": {
+      "deps": [
+        "1.5",
+        "foundations"
+      ],
+      "proof": [
+        "Via 1.5 collect m certified axes, a basis, in ≤4096/4095 expected trials."
+      ],
+      "statement": "Theorem 1.1 (Rotations of Z^{m}). There is a Las Vegas quantum algorithm that, given the\nGram matrix G ∈Z^{m×m}, of at most β bits, of a basis of a lattice isometric to Z^{m}, computes\na matrix U ∈GL_{m}(Z) such that U^{T}GU is the identity matrix. Its expected number of steps\nand its number of qubits are at most T (m, β).",
+      "title": "Theorem 1.1 (Rotations of ℤᵐ)"
+    },
+    "1.4": null,
+    "1.5": {
+      "deps": [
+        "J",
+        "2.4",
+        "3.1",
+        "3.4",
+        "4.1",
+        "4.7",
+        "params",
+        "foundations",
+        "notation",
+        "width"
+      ],
+      "proof": [
+        "For r=m,m+1 take spanning dual ξ, squares≤R. K={h∈O(J):h−1∈2n} contains unit reflections. Shortest moved dual y for h∈1+4n gives shorter fixed v=(hy−y)/4, contradicting b(hy−y,v)>0. Thus H₀=image K meets Γ₁ trivially. For Y’s row HNF T set B=Y_P T_P⁻¹ on pivots P (3.4). Equal Gram defines an isometry between the dual bases. Matching residues give its Γ-action and membership in K. Rigidity gives injectivity. K preserves weights, so Θ hides H₀.",
+        "Table 5.1 at R/2 with R=max(8,1+maxᵢ∥χᵢ∥²), d=4λ²,s²=dR/4. Take least κ with 3·2^(2κ)≥dR²(1+2d). Put h=3λ, μ=r(r+1)/2+h+⌈log(4k)⌉, N=μ∑_{j<k}w^j. B=2^(2h+3)N, ν=r+⌈log(4B)⌉, A=(r+1)ν2^(−d)+1/(2B). Then BA≤1, 6rν≤2^(d/4). Indeed ν₀=r+d+1 gives log μ,log ν₀≤2λ, log w≤2λ−7, log(dR)≤2λ+1. Then log(4B((r+1)ν₀+1))≤d−λ+1, so ν≤r+d and each component of BA is at most 1/2.",
+        "A.1 gives GS≤√R≤s/2. A.11 at a²=d/4 and ε′=2^(−h−3)/⌈√(Nν)⌉ has tensor norm error ≤√(Nν)(5r2^(−d)+ε′)≤2^(−h−2). A.3 at x=d gives e^(−d) tails at s_*,2^(κ−1) by the quadratic modulus comparison. A.2(a) bounds binary hyperplane mass by ρ_(2/s)(J)/2. A.6(a) gives ρ_(2/s)(J)^ν≤2, so rank loss≤2^(r+1−ν)≤1/(2B). Let E₀ pass norm, pairing and rank tests. On E₀ label in ξ-pairings and subtract centered reduced BT-pairings, clearing the raw tuple. Δ fixes flags.",
+        "Set U_k=Θ. For 1≤i<k let K′=H₀Γᵢ₊₁,L_z=2^iz. By 2.4 distinct L_zK′ shift by v on K′L_v, disjoint outside H₀Γᵢ. The disjoint orbit labels give orthogonal states by 3.1. Then 4.7 gives uniform η and phase (−1)^(η·v). For Uᵢ act only on a nonempty zero-sum subset of w labels, hiding H₀Γᵢ.",
+        "The binary reduction injects K into an additive group, so simultaneous signs give rank≤r. The half-differences are self-adjoint and x=xᵀ. Sample U₁ on upper triangle, reject rank>r and pad. At i≥2 the known prefix gⱼ shifts the preceding orbit by its unknown symmetric error zⱼ. Controlled gⱼ with Hadamards reads b·zⱼ on the same character state. The restricted bits are the diagonals and bᵢⱼ+bⱼᵢ, independent uniform bits. Solve symmetric lifts if spanning, else empty. The union over hyperplanes bounds every batch miss by 2^(−h)/(4k).",
+        "Clean overlap D(E₀)/√D(𝒴)≥1−A gives tensor error≤√(2NA)≤2^(−h−1). Ideal batch loss totals≤2^(−h−2). A.9–A.10(c) with the raw forest error give failure≤2^(−h).",
+        "Center D=b(ξ,Xξ) mod 2^k, exact on K since each X is a negative orthogonal projector and |Dᵢⱼ|≤R<2^(k−1). Use X=Gram(ξ)⁻¹D in ξ-coordinates. Intersect 0,−1 eigenspaces. Distinct eigenspaces give disjoint siblings, hence at most r branches. Unit reflections act by signs on joint spaces and isolate their minus lines. Clear denominators and divide the primal gcd on each line, retaining only norm-one vectors.",
+        "N≤2μ(dR)^(log w)≤m^(4log m+4log log(4m))poly(m) since d=O(log²(4m)),w=O(m²). Visiting selected nodes once costs N poly(β)≤T. Reuse qubits. Set u=m/2+6.",
+        "A.1 dual basis ω rounds qt to qt′, q=⌈√(9∑∥ω̃ᵢ∥²/4)⌉, shift≤1/3. Split t′+Λ by K=ker b(t′,·) mod ℤ. Lift x+K of norm fraction f<3/4 to J=K+ℤ(x+e), e⊥Λ of square θ=1−f. Dual advice e/θ,χᵢ−cᵢe/θ with centered cᵢ=b(χᵢ,x) mod 1 fits R since θ>1/4 and |cᵢ|≤1/2. Strict answers shift below norm 5/6 and lift. Translate and test signed e-coordinate-one units at norm<1/2, unique by integrality. Pad to q Smith slots. ℓ repeats miss≤2^(−hℓ).",
+        "For S=b(·,Σ·), Σ⁻¹(y,c) preserves labels and exponent. At x=ln(64/ε²), Width gives A.5, so δ_Λ≤ε²/32 and δ_C≤ε²/64+2^(−hℓ). Choose least ℓ with A′=ε²/8+2^(1−hℓ)<ε². The weighted B.2 budget is≤A′, so both thresholds hold. Use ε_B=ε−A′/ε in B.1, giving √A′+ε_B/2≤ε. A.9 gives conditional accuracy.",
+        "Inverse-Gram labels. While max square M>u² use ab at a=⌈M/(4u²)⌉, so M/a≤4u². At s²=2u,c=0,ε=1/16, (√m+√6)²≤3u<πu gives Width, A.5 at s²ab/4 and A.2(b) u²-tail at x=3. A.6(b) gives span mass≤1/2+e^(−3). Subtract the tail and TV for rank growth>1/3, hence ≤3m expected draws. M′≤au²≤M/2 above 4u², else M′≤u². Inversion bounds bits."
+      ],
+      "statement": "Corollary 1.5 (Gaussian sampler). There are quantum algorithms A_{0} and A_{1} with the\nfollowing properties. Let b be a positive definite integral form on a lattice Λ of rank m ≥1\nwith basis (e_{i}), and let Σ, c and ε be as in Theorem 1.4(c); suppose that (Width) holds.\n(a) Given the Gram matrix of b, of at most β bits, A_{0} computes an advice string χ of\npoly(β) bits. The expected number of steps and the number of qubits are at most\nT (m, β).\n(b) Given the Gram matrix, Σ, c and ε, of at most β bits in total, and the output χ of\nA_{0}, the algorithm A_{1} returns, in at most T (m, β) steps and with at most T (m, β)\nqubits, an element y of Λ^{♯}, represented by the integers b(y, e_{i}), which have poly(β)\nbits. Conditionally on χ and on all previous executions of A_{1}, the distribution of y is\nwithin statistical distance ε of D_{Λ^♯,√Σ,c}.",
+      "title": "Corollary 1.5 (Gaussian sampler)"
+    },
+    "2.1": null,
+    "2.3": null,
+    "2.5": null,
+    "3.3": null,
+    "3.5": null,
+    "3.8": null,
+    "4.11": null,
+    "4.2": null,
+    "4.4": null,
+    "4.6": null,
+    "4.8": null,
+    "4.9": null,
+    "5.1": null,
+    "5.2": null,
+    "5.3": null,
+    "6.1": null,
+    "6.3": null,
+    "7.1": null,
+    "7.2": null,
+    "7.3": null,
+    "7.4": null,
+    "7.5": null,
+    "runtime": null
+  },
+  "depth": 1
 }
